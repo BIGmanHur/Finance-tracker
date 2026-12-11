@@ -14,14 +14,16 @@ async function initApp() {
   setupImportExportListeners();
 
   try {
-    // Seed initial demo data if database is empty
+    // Seed sample data only on the very first run. Once the user clears
+    // their data ("Start fresh"), never bring the sample data back.
     const count = await db.transactions.count();
-    if (count === 0) {
+    const alreadySeeded = localStorage.getItem('financeTrackerSeeded') === '1';
+    if (count === 0 && !alreadySeeded) {
       console.log('Seeding initial data...');
 
       await addTransaction({
         title: 'Client Project Payment',
-        amount: 13420,
+        amount: 1342,
         type: 'income',
         category: 'Services',
         context: 'business'
@@ -29,7 +31,7 @@ async function initApp() {
 
       await addTransaction({
         title: 'Office Rent & Supplies',
-        amount: 8230,
+        amount: 823,
         type: 'expense',
         category: 'Rent',
         context: 'business'
@@ -37,7 +39,7 @@ async function initApp() {
 
       await addTransaction({
         title: 'Monthly Salary',
-        amount: 15000,
+        amount: 1500,
         type: 'income',
         category: 'Salary',
         context: 'personal'
@@ -45,11 +47,14 @@ async function initApp() {
 
       await addTransaction({
         title: 'Supermarket Grocery Shopping',
-        amount: 1250,
+        amount: 125,
         type: 'expense',
         category: 'Food',
         context: 'personal'
       });
+      localStorage.setItem('financeTrackerSeeded', '1');
+    } else {
+      localStorage.setItem('financeTrackerSeeded', '1');
     }
 
     // Render active view
