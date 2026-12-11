@@ -563,6 +563,11 @@ export function openTransactionModal(tx = null) {
   editingTransactionId = tx ? tx.id : null;
 
   document.getElementById('tx-title').value = tx ? tx.title : '';
+  const preset = document.getElementById('tx-title-preset');
+  if (preset) {
+    const match = [...preset.options].some(o => o.value === (tx ? tx.title : ''));
+    preset.value = match ? tx.title : '';
+  }
   document.getElementById('tx-amount').value = tx ? tx.amount : '';
   document.getElementById('tx-type').value = tx ? tx.type : 'expense';
   document.getElementById('tx-category').value = tx ? tx.category : 'Food';
@@ -599,6 +604,16 @@ export function setupModalListeners(onTransactionAdded) {
   // Set default date picker to today
   if (dateInput) {
     dateInput.value = new Date().toISOString().split('T')[0];
+  }
+
+  // Choosing a common description fills the title field
+  const presetSelect = document.getElementById('tx-title-preset');
+  if (presetSelect) {
+    presetSelect.addEventListener('change', () => {
+      if (presetSelect.value) {
+        document.getElementById('tx-title').value = presetSelect.value;
+      }
+    });
   }
 
   // Open modal

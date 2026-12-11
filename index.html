@@ -211,14 +211,25 @@
       
       <!-- Title -->
       <div>
-      <label for="tx-title" class="block text-xs font-medium text-slate-400 mb-1">Description / Title</label>
+      <label for="tx-title-preset" class="block text-xs font-medium text-slate-400 mb-1">Description / Title</label>
+      <select id="tx-title-preset" title="Choose a common description" class="w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-100 focus:outline-none focus:border-emerald-500 mb-2">
+        <option value="">Choose a common description…</option>
+        <option value="Client Payment">Client Payment</option>
+        <option value="Supermarket Groceries">Supermarket Groceries</option>
+        <option value="Office Rent &amp; Supplies">Office Rent &amp; Supplies</option>
+        <option value="Monthly Salary">Monthly Salary</option>
+        <option value="Electricity &amp; Utilities">Electricity &amp; Utilities</option>
+        <option value="Freelance Services">Freelance Services</option>
+        <option value="Transport">Transport</option>
+        <option value="Airtime &amp; Data">Airtime &amp; Data</option>
+      </select>
       <input 
         type="text" 
         id="tx-title" 
         name="tx-title" 
         list="tx-suggestions" 
         required 
-        placeholder="e.g. Client Payment, Groceries" 
+        placeholder="…or type your own description" 
         class="w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-100 focus:outline-none focus:border-emerald-500"
       />
       <datalist id="tx-suggestions">
