@@ -566,7 +566,7 @@ export function openTransactionModal(tx = null) {
   const preset = document.getElementById('tx-title-preset');
   if (preset) {
     const match = [...preset.options].some(o => o.value === (tx ? tx.title : ''));
-    preset.value = match ? tx.title : '';
+    preset.value = tx && match ? tx.title : '';
   }
   document.getElementById('tx-amount').value = tx ? tx.amount : '';
   document.getElementById('tx-type').value = tx ? tx.type : 'expense';
