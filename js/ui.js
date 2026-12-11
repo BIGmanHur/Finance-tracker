@@ -1,11 +1,12 @@
 import Chart from 'chart.js/auto';
 import { db, addTransaction, getFinancialSummary, getTransactionsByContext } from './db.js';
+import { t, setLanguage, getLanguage, formatDate, categoryLabel, typeLabel } from './i18n.js';
 
 // 1. Render Insights Overview
 export async function renderInsightsView() {
   const container = document.getElementById('insights-container');
   if (!container) return;
-  if (!isPremium()) { container.innerHTML = upgradeCardHtml('Insights'); return; }
+  if (!isPremium()) { container.innerHTML = upgradeCardHtml(t('nav_insights')); return; }
 
   try {
     const transactions = await db.transactions.toArray();
@@ -36,26 +37,26 @@ export async function renderInsightsView() {
     container.innerHTML = `
       <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
         <div class="bg-slate-900 border border-slate-800 p-4 rounded-2xl shadow">
-          <h3 class="text-slate-400 text-sm font-medium">Total Income</h3>
+          <h3 class="text-slate-400 text-sm font-medium">${t('total_income').replace('💚 ','')}</h3>
           <p class="text-2xl font-bold text-emerald-400">+${totalIncome.toFixed(2)}</p>
         </div>
         <div class="bg-slate-900 border border-slate-800 p-4 rounded-2xl shadow">
-          <h3 class="text-slate-400 text-sm font-medium">Total Expenses</h3>
+          <h3 class="text-slate-400 text-sm font-medium">${t('total_expenses').replace('🔻 ','')}</h3>
           <p class="text-2xl font-bold text-rose-400">-${totalExpense.toFixed(2)}</p>
         </div>
         <div class="bg-slate-900 border border-slate-800 p-4 rounded-2xl shadow">
-          <h3 class="text-slate-400 text-sm font-medium">Net Balance</h3>
+          <h3 class="text-slate-400 text-sm font-medium">${t('net_balance')}</h3>
           <p class="text-2xl font-bold ${netBalance >= 0 ? 'text-sky-400' : 'text-rose-400'}">${netBalance.toFixed(2)}</p>
         </div>
       </div>
       
       <div class="bg-slate-900 border border-slate-800 p-4 rounded-2xl shadow">
-        <h3 class="text-lg font-semibold mb-4">Spending by Category</h3>
+        <h3 class="text-lg font-semibold mb-4">${t('spending_by_category')}</h3>
         <ul class="divide-y divide-slate-800">
-          ${Object.keys(categoryBreakdown).length === 0 ? '<p class="text-slate-400">No data available.</p>' : ''}
+          ${Object.keys(categoryBreakdown).length === 0 ? `<p class="text-slate-400">${t('no_data')}</p>` : ''}
           ${Object.entries(categoryBreakdown).map(([category, amount]) => `
             <li class="py-2 flex justify-between items-center">
-              <span class="font-medium text-slate-200">${escapeHtml(category)}</span>
+              <span class="font-medium text-slate-200">${escapeHtml(categoryLabel(category))}</span>
               <span class="font-semibold text-slate-100">${amount.toFixed(2)}</span>
             </li>
           `).join('')}
@@ -71,40 +72,40 @@ export async function renderInsightsView() {
 export async function renderReportsView() {
   const container = document.getElementById('reports-container');
   if (!container) return;
-  if (!isPremium()) { container.innerHTML = upgradeCardHtml('Reports'); return; }
+  if (!isPremium()) { container.innerHTML = upgradeCardHtml(t('nav_reports')); return; }
 
   try {
     const transactions = await db.transactions.orderBy('date').reverse().toArray();
 
     container.innerHTML = `
       <div class="bg-slate-900 border border-slate-800 p-4 rounded-2xl shadow">
-        <h3 class="text-lg font-semibold mb-4">Transaction Report Summary</h3>
-        <p class="text-sm text-slate-400 mb-4">Showing total records: ${transactions.length}</p>
+        <h3 class="text-lg font-semibold mb-4">${t('report_summary')}</h3>
+        <p class="text-sm text-slate-400 mb-4">${t('showing_records', { count: transactions.length })}</p>
         
         <div class="overflow-x-auto">
           <table class="min-w-full divide-y divide-slate-800">
             <thead>
               <tr>
-                <th class="px-4 py-2 text-left text-xs font-medium text-slate-400 uppercase">Date</th>
-                <th class="px-4 py-2 text-left text-xs font-medium text-slate-400 uppercase">Title</th>
-                <th class="px-4 py-2 text-left text-xs font-medium text-slate-400 uppercase">Category</th>
-                <th class="px-4 py-2 text-left text-xs font-medium text-slate-400 uppercase">Type</th>
-                <th class="px-4 py-2 text-right text-xs font-medium text-slate-400 uppercase">Amount</th>
+                <th class="px-4 py-2 text-start text-xs font-medium text-slate-400 uppercase">${t('col_date')}</th>
+                <th class="px-4 py-2 text-start text-xs font-medium text-slate-400 uppercase">${t('col_title')}</th>
+                <th class="px-4 py-2 text-start text-xs font-medium text-slate-400 uppercase">${t('col_category')}</th>
+                <th class="px-4 py-2 text-start text-xs font-medium text-slate-400 uppercase">${t('col_type')}</th>
+                <th class="px-4 py-2 text-end text-xs font-medium text-slate-400 uppercase">${t('col_amount')}</th>
               </tr>
             </thead>
             <tbody class="divide-y divide-slate-800">
-              ${transactions.length === 0 ? `<tr><td colspan="5" class="px-4 py-4 text-center text-slate-400">No transactions found.</td></tr>` : ''}
+              ${transactions.length === 0 ? `<tr><td colspan="5" class="px-4 py-4 text-center text-slate-400">${t('no_transactions')}</td></tr>` : ''}
               ${transactions.map(tx => `
                 <tr>
-                  <td class="px-4 py-2 text-sm text-slate-300">${new Date(tx.date).toLocaleDateString()}</td>
+                  <td class="px-4 py-2 text-sm text-slate-300">${formatDate(tx.date)}</td>
                   <td class="px-4 py-2 text-sm font-medium text-slate-100">${escapeHtml(tx.title)}</td>
-                  <td class="px-4 py-2 text-sm text-slate-300">${escapeHtml(tx.category)}</td>
+                  <td class="px-4 py-2 text-sm text-slate-300">${escapeHtml(categoryLabel(tx.category))}</td>
                   <td class="px-4 py-2 text-sm">
                     <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full ${tx.type === 'income' ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800'}">
-                      ${escapeHtml(tx.type)}
+                      ${escapeHtml(typeLabel(tx.type))}
                     </span>
                   </td>
-                  <td class="px-4 py-2 text-sm text-right font-semibold ${tx.type === 'income' ? 'text-emerald-400' : 'text-slate-100'}">
+                  <td class="px-4 py-2 text-sm text-end font-semibold ${tx.type === 'income' ? 'text-emerald-400' : 'text-slate-100'}">
                     ${tx.type === 'income' ? '+' : '-'}${Number(tx.amount).toFixed(2)}
                   </td>
                 </tr>
@@ -150,10 +151,10 @@ async function sha256Hex(text) {
 }
 export async function activatePremium(code) {
   const clean = String(code || '').trim().toUpperCase();
-  if (!clean) return { ok: false, message: 'Enter your unlock code first.' };
+  if (!clean) return { ok: false, message: t('enter_code') };
   const hash = await sha256Hex(clean);
   if (!UNLOCK_CODE_HASHES.includes(hash)) {
-    return { ok: false, message: 'That code is not valid. Check it and try again.' };
+    return { ok: false, message: t('invalid_code') };
   }
   let used = [];
   try { used = JSON.parse(localStorage.getItem(USED_CODE_HASHES_KEY) || '[]'); } catch { used = []; }
@@ -163,8 +164,8 @@ export async function activatePremium(code) {
     return {
       ok: false,
       message: isPremium()
-        ? `Premium is already active until ${until.toLocaleDateString()}. This code has already been activated on this device.`
-        : 'This code has already been activated on this device. A new purchase gives you a new code.',
+        ? t('already_active', { date: formatDate(until) })
+        : t('already_activated'),
     };
   }
   const base = isPremium() ? premiumUntil() : new Date();
@@ -187,9 +188,9 @@ function closeUpgrade() {
 function upgradeCardHtml(feature) {
   return `<div class="bg-slate-900 border border-emerald-500/40 p-6 rounded-2xl space-y-3 text-center">
     <p class="text-3xl">⭐</p>
-    <h3 class="text-lg font-bold text-slate-100">${feature} is a Premium feature</h3>
-    <p class="text-sm text-slate-400">Founding offer for the first 20 freelancers: <strong class="text-emerald-400">$24 for 6 months</strong> — unlimited transactions, Insights, Reports, and CSV export/import. Your data stays safe either way.</p>
-    <button type="button" data-upgrade class="px-4 py-2 bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-semibold rounded-lg text-sm">Upgrade to Premium</button>
+    <h3 class="text-lg font-bold text-slate-100">${t('premium_feature', { feature })}</h3>
+    <p class="text-sm text-slate-400">${t('upgrade_card_text')}</p>
+    <button type="button" data-upgrade class="px-4 py-2 bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-semibold rounded-lg text-sm">${t('upgrade_title')}</button>
   </div>`;
 }
 export async function renderPremiumStatus() {
@@ -197,15 +198,15 @@ export async function renderPremiumStatus() {
   if (!el) return;
   const count = await db.transactions.count();
   if (isPremium()) {
-    el.innerHTML = `⭐ <strong class="text-emerald-400">Premium active</strong> until ${premiumUntil().toLocaleDateString()}. Unlimited transactions, Insights, Reports and CSV export/import are unlocked.`;
+    el.innerHTML = t('premium_active_until', { date: formatDate(premiumUntil()) });
   } else {
     const expired = premiumUntil();
-    el.innerHTML = `${expired ? `Your Premium expired on ${expired.toLocaleDateString()}. ` : ''}You are on <strong>Regular</strong>: ${count} of ${FREE_TRANSACTION_LIMIT} free transactions used. Premium is <strong class="text-emerald-400">$24 for 6 months</strong> (founding offer, first 20 freelancers).`;
+    el.innerHTML = `${expired ? t('premium_expired', { date: formatDate(expired) }) : ''}${t('regular_status', { count, limit: FREE_TRANSACTION_LIMIT })}`;
   }
   const buy = document.getElementById('buy-premium-btn');
   if (buy) {
-    if (PAYMENT_URL) { buy.href = PAYMENT_URL; buy.classList.remove('opacity-50','pointer-events-none'); buy.textContent = 'Buy Premium — $24 for 6 months'; }
-    else { buy.removeAttribute('href'); buy.classList.add('opacity-50','pointer-events-none'); buy.textContent = 'Buy Premium — $24 (payment link coming soon)'; }
+    if (PAYMENT_URL) { buy.href = PAYMENT_URL; buy.classList.remove('opacity-50','pointer-events-none'); buy.textContent = t('buy_premium'); }
+    else { buy.removeAttribute('href'); buy.classList.add('opacity-50','pointer-events-none'); buy.textContent = t('buy_coming_soon'); }
   }
 }
 export function setupPremiumListeners() {
@@ -220,16 +221,36 @@ export function setupPremiumListeners() {
   });
   const buyModal = document.getElementById('upgrade-buy-btn');
   if (buyModal) {
-    if (PAYMENT_URL) { buyModal.href = PAYMENT_URL; buyModal.textContent = 'Buy Premium — $24 for 6 months'; }
-    else { buyModal.removeAttribute('href'); buyModal.classList.add('opacity-50','pointer-events-none'); buyModal.textContent = 'Payment link coming soon'; }
+    if (PAYMENT_URL) { buyModal.href = PAYMENT_URL; buyModal.textContent = t('buy_premium'); }
+    else { buyModal.removeAttribute('href'); buyModal.classList.add('opacity-50','pointer-events-none'); buyModal.textContent = t('payment_coming_soon'); }
   }
   const activateBtn = document.getElementById('activate-premium-btn');
   if (activateBtn) activateBtn.addEventListener('click', async () => {
     const input = document.getElementById('unlock-code-input');
     const msg = document.getElementById('premium-message');
     const result = await activatePremium(input?.value);
-    if (msg) msg.textContent = result.ok ? `⭐ Premium activated until ${result.until.toLocaleDateString()}. Enjoy!` : result.message;
+    if (msg) msg.textContent = result.ok ? t('premium_activated', { date: formatDate(result.until) }) : result.message;
     if (result.ok) { if (input) input.value = ''; await renderPremiumStatus(); await renderCurrentView(); }
+  });
+}
+
+export function setupLanguageListener() {
+  const picker = document.getElementById('language-select');
+  if (!picker) return;
+  picker.value = getLanguage();
+  picker.addEventListener('change', async () => {
+    setLanguage(picker.value);
+    // Refresh dynamic text that data-i18n alone cannot update
+    const pageTitle = document.getElementById('page-title');
+    if (pageTitle) pageTitle.textContent = t(`title_${activeView}`);
+    const buyModal = document.getElementById('upgrade-buy-btn');
+    if (buyModal) buyModal.textContent = PAYMENT_URL ? t('buy_premium') : t('payment_coming_soon');
+    const modalTitle = document.getElementById('modal-title');
+    if (modalTitle) modalTitle.textContent = editingTransactionId ? t('edit_transaction') : t('add_new_transaction');
+    const submitBtn = document.getElementById('tx-submit-btn');
+    if (submitBtn) submitBtn.textContent = editingTransactionId ? t('save_changes') : t('save_transaction');
+    await renderCurrentView();
+    if (activeView === 'settings') await renderPremiumStatus();
   });
 }
 
@@ -278,7 +299,7 @@ export function navigateToView(viewName) {
   // Update header text
   const pageTitle = document.getElementById('page-title');
   if (pageTitle) {
-    pageTitle.textContent = viewName.charAt(0).toUpperCase() + viewName.slice(1) + ' Overview';
+    pageTitle.textContent = t(`title_${viewName}`);
   }
 
   // Highlight active link in sidebar & bottom nav
@@ -364,7 +385,7 @@ function renderCharts(transactions) {
     donutChartInstance = new Chart(donutEl, {
       type: 'doughnut',
       data: {
-        labels: donutLabels.length ? donutLabels : ['No Expenses'],
+        labels: donutLabels.length ? donutLabels.map(categoryLabel) : [t('no_expenses')],
         datasets: [{
           data: donutData.length ? donutData : [1],
           backgroundColor: ['#10b981', '#f43f5e', '#0ea5e9', '#8b5cf6', '#f59e0b', '#64748b'],
@@ -399,9 +420,9 @@ function renderCharts(transactions) {
     lineChartInstance = new Chart(lineEl, {
       type: 'line',
       data: {
-        labels: lineLabels.length ? lineLabels : ['No Data'],
+        labels: lineLabels.length ? lineLabels : [t('no_data_chart')],
         datasets: [{
-          label: 'Spending ($)',
+          label: t('spending_label'),
           data: lineData.length ? lineData : [0],
           borderColor: '#10b981',
           backgroundColor: 'rgba(16, 185, 129, 0.1)',
@@ -430,7 +451,7 @@ export function renderTransactionsList(containerId, transactions) {
   if (!container) return;
 
   if (!transactions || transactions.length === 0) {
-    container.innerHTML = '<p class="text-slate-400 text-sm">No transactions found.</p>';
+    container.innerHTML = `<p class="text-slate-400 text-sm">${t('no_transactions')}</p>`;
     return;
   }
 
@@ -438,14 +459,14 @@ export function renderTransactionsList(containerId, transactions) {
     <div class="flex items-center justify-between gap-3 p-3 bg-slate-800/50 rounded-xl border border-slate-800">
       <div class="min-w-0">
         <p class="font-semibold text-sm text-slate-100 truncate">${escapeHtml(item.title)}</p>
-        <p class="text-xs text-slate-400">${escapeHtml(item.category || 'General')} • ${escapeHtml(String(item.date || 'Today').slice(0, 10))}</p>
+        <p class="text-xs text-slate-400">${escapeHtml(item.category ? categoryLabel(item.category) : t('general'))} • ${escapeHtml(item.date ? String(item.date).slice(0, 10) : t('today'))}</p>
       </div>
       <div class="flex items-center gap-2 shrink-0">
         <span class="font-bold text-sm ${item.type === 'income' ? 'text-emerald-400' : 'text-rose-400'}">
           ${item.type === 'income' ? '+' : '-'} ${formatMoney(item.amount)}
         </span>
-        <button type="button" data-action="edit" data-id="${item.id}" class="px-2 py-1 text-xs rounded-lg bg-slate-700 hover:bg-slate-600 text-slate-100">Edit</button>
-        <button type="button" data-action="delete" data-id="${item.id}" class="px-2 py-1 text-xs rounded-lg bg-rose-600/20 hover:bg-rose-600/40 text-rose-300">Delete</button>
+        <button type="button" data-action="edit" data-id="${item.id}" class="px-2 py-1 text-xs rounded-lg bg-slate-700 hover:bg-slate-600 text-slate-100">${t('edit')}</button>
+        <button type="button" data-action="delete" data-id="${item.id}" class="px-2 py-1 text-xs rounded-lg bg-rose-600/20 hover:bg-rose-600/40 text-rose-300">${t('delete')}</button>
       </div>
     </div>
   `).join('');
@@ -460,7 +481,7 @@ export async function renderInsightsPage() {
   const summary = await getFinancialSummary(currentContext);
   const el = document.getElementById('insight-summary');
   if (el) {
-    el.textContent = `For the active (${currentContext}) context, your total savings rate is ${summary.income ? Math.round((summary.net / summary.income) * 100) : 0}%.`;
+    el.textContent = t('savings_rate', { context: t(currentContext), rate: summary.income ? Math.round((summary.net / summary.income) * 100) : 0 });
   }
 }
 
@@ -468,16 +489,16 @@ export async function renderReportsPage() {
   const summary = await getFinancialSummary(currentContext);
   const el = document.getElementById('report-summary');
   if (el) {
-    el.textContent = `Total Income: ${CURRENCY} ${summary.income} | Total Expenses: ${CURRENCY} ${summary.expenses}`;
+    el.textContent = t('report_totals', { income: summary.income, expenses: summary.expenses });
   }
 }
 // --- CSV EXPORT & IMPORT ---
 export async function exportToCSV() {
-  if (!isPremium()) { showUpgrade('CSV export is a Premium feature.'); return; }
+  if (!isPremium()) { showUpgrade(t('csv_export_premium')); return; }
   const transactions = await db.transactions.toArray();
   
   if (transactions.length === 0) {
-    alert('No transactions to export!');
+    alert(t('no_tx_export'));
     return;
   }
 
@@ -506,7 +527,7 @@ export async function exportToCSV() {
 }
 
 export async function importFromCSV(file) {
-  if (!isPremium()) { showUpgrade('CSV import is a Premium feature.'); return; }
+  if (!isPremium()) { showUpgrade(t('csv_import_premium')); return; }
   const reader = new FileReader();
   
   reader.onload = async (e) => {
@@ -514,7 +535,7 @@ export async function importFromCSV(file) {
     const lines = text.split('\n').map(line => line.trim()).filter(line => line.length > 0);
     
     if (lines.length <= 1) {
-      alert('CSV file appears to be empty.');
+      alert(t('csv_empty'));
       return;
     }
 
@@ -538,7 +559,7 @@ export async function importFromCSV(file) {
       }
     }
 
-    alert(`Successfully imported ${importedCount} transactions!`);
+    alert(t('imported', { count: importedCount }));
     await renderCurrentView();
   };
 
@@ -563,7 +584,7 @@ export function setupEventListeners() {
     if (!id) return;
 
     if (button.getAttribute('data-action') === 'delete') {
-      if (confirm('Delete this transaction?')) {
+      if (confirm(t('delete_confirm'))) {
         await db.transactions.delete(id);
         await renderCurrentView();
       }
@@ -654,11 +675,11 @@ export function setupEventListeners() {
   // Clear Database Button
   if (clearDbBtn) {
     clearDbBtn.addEventListener('click', async () => {
-      if (confirm('Clear all transactions and start fresh? Export a CSV first if you want a backup.')) {
+      if (confirm(t('clear_confirm'))) {
         localStorage.setItem('financeTrackerSeeded', '1');
         await db.transactions.clear();
         await renderCurrentView();
-        alert('All transactions cleared!');
+        alert(t('cleared'));
       }
     });
   }
@@ -699,8 +720,8 @@ export function openTransactionModal(tx = null) {
       ? String(tx.date || '').slice(0, 10)
       : new Date().toISOString().split('T')[0];
   }
-  if (modalTitle) modalTitle.textContent = tx ? 'Edit Transaction' : 'Add New Transaction';
-  if (submitBtn) submitBtn.textContent = tx ? 'Save Changes' : 'Save Transaction';
+  if (modalTitle) modalTitle.textContent = tx ? t('edit_transaction') : t('add_new_transaction');
+  if (submitBtn) submitBtn.textContent = tx ? t('save_changes') : t('save_transaction');
 
   modal.classList.remove('hidden');
   modal.classList.add('flex');
@@ -732,7 +753,7 @@ export function setupModalListeners(onTransactionAdded) {
   if (presetSelect) {
     presetSelect.addEventListener('change', () => {
       if (presetSelect.value) {
-        document.getElementById('tx-title').value = presetSelect.value;
+        document.getElementById('tx-title').value = presetSelect.selectedOptions[0]?.textContent.trim() || presetSelect.value;
       }
     });
   }
@@ -774,17 +795,17 @@ export function setupModalListeners(onTransactionAdded) {
       };
 
       if (!transaction.title) {
-        alert('Please add a description.');
+        alert(t('please_description'));
         return;
       }
       if (!Number.isFinite(transaction.amount) || transaction.amount <= 0) {
-        alert('Amount must be greater than zero.');
+        alert(t('amount_positive'));
         return;
       }
 
       if (!editingTransactionId && !isPremium() && (await db.transactions.count()) >= FREE_TRANSACTION_LIMIT) {
         closeTransactionModal();
-        showUpgrade(`You've reached the Regular limit of ${FREE_TRANSACTION_LIMIT} transactions. Your data is safe — Premium removes the limit.`);
+        showUpgrade(t('limit_reached', { limit: FREE_TRANSACTION_LIMIT }));
         return;
       }
       // Save to Dexie IndexedDB (update when editing, otherwise add)

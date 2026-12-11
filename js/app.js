@@ -1,12 +1,16 @@
 import '../src/styles.css';
 import { db, addTransaction } from './db.js';
-import { renderCurrentView, setupEventListeners, navigateToView, setupModalListeners, setupImportExportListeners, setupPremiumListeners } from './ui.js';
+import { renderCurrentView, setupEventListeners, navigateToView, setupModalListeners, setupImportExportListeners, setupPremiumListeners, setupLanguageListener } from './ui.js';
+import { initLanguage } from './i18n.js';
 
 async function initApp() {
   console.log('🌱 Finance Tracker initializing...');
 
+  initLanguage();
+
   // Setup UI Listeners & Modal
   setupEventListeners();
+  setupLanguageListener();
   setupModalListeners(() => {
     renderCurrentView(); // Re-renders the active view whenever a transaction is saved
   });
