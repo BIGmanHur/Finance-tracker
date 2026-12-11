@@ -308,7 +308,7 @@ export async function switchContext(context) {
     if (btnPersonal) btnPersonal.className = 'px-3 py-1.5 rounded-lg text-slate-400 hover:text-white';
   } else {
     if (btnBusiness) btnBusiness.className = 'px-3 py-1.5 rounded-lg text-slate-400 hover:text-white';
-    if (btnPersonal) btnPersonal.className = 'px-3 py-1.5 rounded-lg bg-emerald-500 text-slate-950 font-medium';
+    if (btnPersonal) btnPersonal.className = 'px-3 py-1.5 rounded-lg bg-violet-500 text-white font-medium';
   }
 
   await renderCurrentView();

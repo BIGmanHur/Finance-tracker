@@ -10,7 +10,9 @@
 
   <link rel="stylesheet" href="./src/styles.css" />
   <link rel="manifest" href="/manifest.json" />
-<link rel="apple-touch-icon" href="/icon.png" />
+<link rel="icon" type="image/svg+xml" href="/icon.svg" />
+  <link rel="apple-touch-icon" href="/icon.svg" />
+  <meta name="theme-color" content="#0b1026" />
   <script type="module" src="./js/app.js"></script>
 </head>
 <body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col md:flex-row antialiased">
@@ -18,7 +20,7 @@
   <!-- DESKTOP SIDEBAR -->
   <aside class="hidden md:flex w-64 bg-slate-900 border-r border-slate-800 flex-col p-6 space-y-8 min-h-screen shrink-0">
     <div class="flex items-center gap-3">
-      <span class="text-2xl">🌱</span>
+      <img src="/icon.svg" alt="" class="w-9 h-9 rounded-xl" />
       <span class="font-bold text-lg tracking-wide text-emerald-400">Finance Tracker</span>
     </div>
 
@@ -54,8 +56,8 @@
       <div class="flex items-center gap-3">
         <!-- Context Switcher -->
         <div class="bg-slate-800 p-1 rounded-xl flex border border-slate-700 text-xs font-semibold">
-          <button id="btn-business" class="px-3 py-1.5 rounded-lg bg-emerald-500 text-slate-950">Business</button>
-          <button id="btn-personal" class="px-3 py-1.5 rounded-lg text-slate-400 hover:text-white">Personal</button>
+          <button id="btn-business" class="px-3 py-1.5 rounded-lg bg-emerald-500 text-slate-950">💼 Business</button>
+          <button id="btn-personal" class="px-3 py-1.5 rounded-lg text-slate-400 hover:text-white">🏠 Personal</button>
         </div>
 
         <!-- Add Transaction Button -->
@@ -72,18 +74,18 @@
 
         <!-- Summary Cards -->
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <div class="bg-slate-900 border border-slate-800 p-5 rounded-2xl shadow-sm">
-            <p class="text-xs text-slate-400 font-medium mb-1">Total Income</p>
+          <div class="bg-gradient-to-br from-emerald-500/15 to-slate-900 border border-emerald-500/30 p-5 rounded-2xl shadow-sm">
+            <p class="text-xs text-emerald-300 font-medium mb-1">💚 Total Income</p>
             <p id="stat-income" class="text-2xl font-bold text-emerald-400">$0.00</p>
           </div>
 
-          <div class="bg-slate-900 border border-slate-800 p-5 rounded-2xl shadow-sm">
-            <p class="text-xs text-slate-400 font-medium mb-1">Total Expenses</p>
+          <div class="bg-gradient-to-br from-rose-500/15 to-slate-900 border border-rose-500/30 p-5 rounded-2xl shadow-sm">
+            <p class="text-xs text-rose-300 font-medium mb-1">🔻 Total Expenses</p>
             <p id="stat-expenses" class="text-2xl font-bold text-rose-400">$0.00</p>
           </div>
 
-          <div class="bg-slate-900 border border-slate-800 p-5 rounded-2xl shadow-sm">
-            <p class="text-xs text-slate-400 font-medium mb-1">Net Savings</p>
+          <div class="bg-gradient-to-br from-violet-500/15 to-slate-900 border border-violet-500/30 p-5 rounded-2xl shadow-sm">
+            <p class="text-xs text-violet-300 font-medium mb-1">✨ Net Savings</p>
             <p id="stat-net" class="text-2xl font-bold text-sky-400">$0.00</p>
           </div>
         </div>
