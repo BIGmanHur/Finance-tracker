@@ -21,39 +21,41 @@ export async function renderInsightsView() {
         totalExpense += amount;
       }
 
-      // Track by category
-      if (!categoryBreakdown[tx.category]) {
-        categoryBreakdown[tx.category] = 0;
+      // Spending by category should only count expenses
+      if (tx.type !== 'income') {
+        if (!categoryBreakdown[tx.category]) {
+          categoryBreakdown[tx.category] = 0;
+        }
+        categoryBreakdown[tx.category] += amount;
       }
-      categoryBreakdown[tx.category] += amount;
     });
 
     const netBalance = totalIncome - totalExpense;
 
     container.innerHTML = `
       <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
-        <div class="bg-white p-4 rounded-lg shadow">
-          <h3 class="text-gray-500 text-sm font-medium">Total Income</h3>
-          <p class="text-2xl font-bold text-green-600">+${totalIncome.toFixed(2)}</p>
+        <div class="bg-slate-900 border border-slate-800 p-4 rounded-2xl shadow">
+          <h3 class="text-slate-400 text-sm font-medium">Total Income</h3>
+          <p class="text-2xl font-bold text-emerald-400">+${totalIncome.toFixed(2)}</p>
         </div>
-        <div class="bg-white p-4 rounded-lg shadow">
-          <h3 class="text-gray-500 text-sm font-medium">Total Expenses</h3>
-          <p class="text-2xl font-bold text-red-600">-${totalExpense.toFixed(2)}</p>
+        <div class="bg-slate-900 border border-slate-800 p-4 rounded-2xl shadow">
+          <h3 class="text-slate-400 text-sm font-medium">Total Expenses</h3>
+          <p class="text-2xl font-bold text-rose-400">-${totalExpense.toFixed(2)}</p>
         </div>
-        <div class="bg-white p-4 rounded-lg shadow">
-          <h3 class="text-gray-500 text-sm font-medium">Net Balance</h3>
-          <p class="text-2xl font-bold ${netBalance >= 0 ? 'text-blue-600' : 'text-red-600'}">${netBalance.toFixed(2)}</p>
+        <div class="bg-slate-900 border border-slate-800 p-4 rounded-2xl shadow">
+          <h3 class="text-slate-400 text-sm font-medium">Net Balance</h3>
+          <p class="text-2xl font-bold ${netBalance >= 0 ? 'text-sky-400' : 'text-rose-400'}">${netBalance.toFixed(2)}</p>
         </div>
       </div>
       
-      <div class="bg-white p-4 rounded-lg shadow">
+      <div class="bg-slate-900 border border-slate-800 p-4 rounded-2xl shadow">
         <h3 class="text-lg font-semibold mb-4">Spending by Category</h3>
-        <ul class="divide-y divide-gray-200">
-          ${Object.keys(categoryBreakdown).length === 0 ? '<p class="text-gray-500">No data available.</p>' : ''}
+        <ul class="divide-y divide-slate-800">
+          ${Object.keys(categoryBreakdown).length === 0 ? '<p class="text-slate-400">No data available.</p>' : ''}
           ${Object.entries(categoryBreakdown).map(([category, amount]) => `
             <li class="py-2 flex justify-between items-center">
-              <span class="font-medium text-gray-700">${category}</span>
-              <span class="font-semibold text-gray-900">${amount.toFixed(2)}</span>
+              <span class="font-medium text-slate-200">${escapeHtml(category)}</span>
+              <span class="font-semibold text-slate-100">${amount.toFixed(2)}</span>
             </li>
           `).join('')}
         </ul>
@@ -73,34 +75,34 @@ export async function renderReportsView() {
     const transactions = await db.transactions.orderBy('date').reverse().toArray();
 
     container.innerHTML = `
-      <div class="bg-white p-4 rounded-lg shadow">
+      <div class="bg-slate-900 border border-slate-800 p-4 rounded-2xl shadow">
         <h3 class="text-lg font-semibold mb-4">Transaction Report Summary</h3>
-        <p class="text-sm text-gray-500 mb-4">Showing total records: ${transactions.length}</p>
+        <p class="text-sm text-slate-400 mb-4">Showing total records: ${transactions.length}</p>
         
         <div class="overflow-x-auto">
-          <table class="min-w-full divide-y divide-gray-200">
+          <table class="min-w-full divide-y divide-slate-800">
             <thead>
               <tr>
-                <th class="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase">Date</th>
-                <th class="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase">Title</th>
-                <th class="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase">Category</th>
-                <th class="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase">Type</th>
-                <th class="px-4 py-2 text-right text-xs font-medium text-gray-500 uppercase">Amount</th>
+                <th class="px-4 py-2 text-left text-xs font-medium text-slate-400 uppercase">Date</th>
+                <th class="px-4 py-2 text-left text-xs font-medium text-slate-400 uppercase">Title</th>
+                <th class="px-4 py-2 text-left text-xs font-medium text-slate-400 uppercase">Category</th>
+                <th class="px-4 py-2 text-left text-xs font-medium text-slate-400 uppercase">Type</th>
+                <th class="px-4 py-2 text-right text-xs font-medium text-slate-400 uppercase">Amount</th>
               </tr>
             </thead>
-            <tbody class="divide-y divide-gray-200">
-              ${transactions.length === 0 ? `<tr><td colspan="5" class="px-4 py-4 text-center text-gray-500">No transactions found.</td></tr>` : ''}
+            <tbody class="divide-y divide-slate-800">
+              ${transactions.length === 0 ? `<tr><td colspan="5" class="px-4 py-4 text-center text-slate-400">No transactions found.</td></tr>` : ''}
               ${transactions.map(tx => `
                 <tr>
-                  <td class="px-4 py-2 text-sm text-gray-600">${new Date(tx.date).toLocaleDateString()}</td>
-                  <td class="px-4 py-2 text-sm font-medium text-gray-900">${tx.title}</td>
-                  <td class="px-4 py-2 text-sm text-gray-600">${tx.category}</td>
+                  <td class="px-4 py-2 text-sm text-slate-300">${new Date(tx.date).toLocaleDateString()}</td>
+                  <td class="px-4 py-2 text-sm font-medium text-slate-100">${escapeHtml(tx.title)}</td>
+                  <td class="px-4 py-2 text-sm text-slate-300">${escapeHtml(tx.category)}</td>
                   <td class="px-4 py-2 text-sm">
                     <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full ${tx.type === 'income' ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800'}">
-                      ${tx.type}
+                      ${escapeHtml(tx.type)}
                     </span>
                   </td>
-                  <td class="px-4 py-2 text-sm text-right font-semibold ${tx.type === 'income' ? 'text-green-600' : 'text-gray-900'}">
+                  <td class="px-4 py-2 text-sm text-right font-semibold ${tx.type === 'income' ? 'text-emerald-400' : 'text-slate-100'}">
                     ${tx.type === 'income' ? '+' : '-'}${Number(tx.amount).toFixed(2)}
                   </td>
                 </tr>
@@ -114,20 +116,34 @@ export async function renderReportsView() {
     console.error('Error rendering reports:', error);
   }
 }
-const CURRENCY = 'KSh';
+const CURRENCY = '$';
 let currentContext = 'business';
 let activeView = 'dashboard';
+let editingTransactionId = null;
+
+export function formatMoney(amount) {
+  return `${CURRENCY}${Number(amount || 0).toLocaleString('en-US', {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  })}`;
+}
+
+function escapeHtml(value) {
+  return String(value ?? '')
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;')
+    .replaceAll('"', '&quot;')
+    .replaceAll("'", '&#39;');
+}
 
 let donutChartInstance = null;
 let lineChartInstance = null;
 
 // --- 1. PAGE NAVIGATION ROUTER ---
 export function navigateToView(viewName) {
-  if (viewName === 'insights') {
-    renderInsightsView();
-  } else if (viewName === 'reports') {
-    renderReportsView();
-  }
+  const validViews = ['dashboard', 'transactions', 'insights', 'reports', 'settings'];
+  if (!validViews.includes(viewName)) viewName = 'dashboard';
   activeView = viewName;
 
   // Sync window hash seamlessly
@@ -188,9 +204,9 @@ export async function renderCurrentView() {
   } else if (activeView === 'transactions') {
     await renderTransactionsPage();
   } else if (activeView === 'insights') {
-    await renderInsightsPage();
+    await renderInsightsView();
   } else if (activeView === 'reports') {
-    await renderReportsPage();
+    await renderReportsView();
   }
 }
 
@@ -202,9 +218,9 @@ export async function renderDashboard() {
   const elExpenses = document.getElementById('stat-expenses');
   const elNet = document.getElementById('stat-net');
 
-  if (elIncome) elIncome.textContent = `${CURRENCY} ${summary.income.toLocaleString()}`;
-  if (elExpenses) elExpenses.textContent = `${CURRENCY} ${summary.expenses.toLocaleString()}`;
-  if (elNet) elNet.textContent = `${CURRENCY} ${summary.net.toLocaleString()}`;
+  if (elIncome) elIncome.textContent = formatMoney(summary.income);
+  if (elExpenses) elExpenses.textContent = formatMoney(summary.expenses);
+  if (elNet) elNet.textContent = formatMoney(summary.net);
 
   const transactions = await getTransactionsByContext(currentContext);
   renderTransactionsList('transactions-list', transactions);
@@ -250,15 +266,23 @@ function renderCharts(transactions) {
   if (lineEl) {
     if (lineChartInstance) lineChartInstance.destroy();
 
-    const lineLabels = transactions.map((_, i) => `T${i + 1}`);
-    const lineData = transactions.map(t => Number(t.amount));
+    const spendingByDate = {};
+    transactions
+      .filter(t => t.type === 'expense')
+      .forEach(t => {
+        const day = String(t.date || '').slice(0, 10) || 'Unknown';
+        spendingByDate[day] = (spendingByDate[day] || 0) + Number(t.amount);
+      });
+    const sortedDays = Object.keys(spendingByDate).sort();
+    const lineLabels = sortedDays;
+    const lineData = sortedDays.map(day => spendingByDate[day]);
 
     lineChartInstance = new Chart(lineEl, {
       type: 'line',
       data: {
         labels: lineLabels.length ? lineLabels : ['No Data'],
         datasets: [{
-          label: 'Amount',
+          label: 'Spending ($)',
           data: lineData.length ? lineData : [0],
           borderColor: '#10b981',
           backgroundColor: 'rgba(16, 185, 129, 0.1)',
@@ -274,7 +298,7 @@ function renderCharts(transactions) {
         },
         scales: {
           x: { ticks: { color: '#64748b' }, grid: { display: false } },
-          y: { ticks: { color: '#64748b' }, grid: { color: '#1e293b' } }
+          y: { beginAtZero: true, ticks: { color: '#64748b' }, grid: { color: '#1e293b' } }
         }
       }
     });
@@ -292,14 +316,18 @@ export function renderTransactionsList(containerId, transactions) {
   }
 
   container.innerHTML = transactions.map(item => `
-    <div class="flex items-center justify-between p-3 bg-slate-800/50 rounded-xl border border-slate-800">
-      <div>
-        <p class="font-semibold text-sm text-slate-100">${item.title}</p>
-        <p class="text-xs text-slate-400">${item.category || 'General'} • ${item.date || 'Today'}</p>
+    <div class="flex items-center justify-between gap-3 p-3 bg-slate-800/50 rounded-xl border border-slate-800">
+      <div class="min-w-0">
+        <p class="font-semibold text-sm text-slate-100 truncate">${escapeHtml(item.title)}</p>
+        <p class="text-xs text-slate-400">${escapeHtml(item.category || 'General')} • ${escapeHtml(String(item.date || 'Today').slice(0, 10))}</p>
       </div>
-      <span class="font-bold text-sm ${item.type === 'income' ? 'text-emerald-400' : 'text-rose-400'}">
-        ${item.type === 'income' ? '+' : '-'} ${CURRENCY} ${Number(item.amount).toLocaleString()}
-      </span>
+      <div class="flex items-center gap-2 shrink-0">
+        <span class="font-bold text-sm ${item.type === 'income' ? 'text-emerald-400' : 'text-rose-400'}">
+          ${item.type === 'income' ? '+' : '-'} ${formatMoney(item.amount)}
+        </span>
+        <button type="button" data-action="edit" data-id="${item.id}" class="px-2 py-1 text-xs rounded-lg bg-slate-700 hover:bg-slate-600 text-slate-100">Edit</button>
+        <button type="button" data-action="delete" data-id="${item.id}" class="px-2 py-1 text-xs rounded-lg bg-rose-600/20 hover:bg-rose-600/40 text-rose-300">Delete</button>
+      </div>
     </div>
   `).join('');
 }
@@ -373,10 +401,13 @@ export async function importFromCSV(file) {
     for (let i = 1; i < lines.length; i++) {
       const cols = lines[i].split(',').map(col => col.replace(/^"|"$/g, '').trim());
       
-      if (cols.length >= 6) {
+      const amount = parseFloat(cols[1]);
+      if (cols.length >= 6 && Number.isFinite(amount) && amount > 0
+          && ['income', 'expense'].includes(cols[2])
+          && ['business', 'personal'].includes(cols[4])) {
         await addTransaction({
           title: cols[0],
-          amount: parseFloat(cols[1]) || 0,
+          amount,
           type: cols[2],
           category: cols[3],
           context: cols[4],
@@ -395,6 +426,32 @@ export async function importFromCSV(file) {
 
 // --- 6. EVENT LISTENERS SETUP ---
 export function setupEventListeners() {
+  // Sidebar + mobile bottom navigation
+  document.querySelectorAll('.nav-link').forEach(link => {
+    link.addEventListener('click', (e) => {
+      e.preventDefault();
+      navigateToView(link.getAttribute('data-nav'));
+    });
+  });
+
+  // Edit / delete buttons in any transaction list (event delegation)
+  document.addEventListener('click', async (e) => {
+    const button = e.target.closest('[data-action][data-id]');
+    if (!button) return;
+    const id = Number(button.getAttribute('data-id'));
+    if (!id) return;
+
+    if (button.getAttribute('data-action') === 'delete') {
+      if (confirm('Delete this transaction?')) {
+        await db.transactions.delete(id);
+        await renderCurrentView();
+      }
+    } else if (button.getAttribute('data-action') === 'edit') {
+      const tx = await db.transactions.get(id);
+      if (tx) openTransactionModal(tx);
+    }
+  });
+
   const btnBusiness = document.getElementById('btn-business');
   const btnPersonal = document.getElementById('btn-personal');
 
@@ -476,7 +533,8 @@ export function setupEventListeners() {
   // Clear Database Button
   if (clearDbBtn) {
     clearDbBtn.addEventListener('click', async () => {
-      if (confirm('Are you sure you want to clear all data?')) {
+      if (confirm('Clear all transactions and start fresh? Export a CSV first if you want a backup.')) {
+        localStorage.setItem('financeTrackerSeeded', '1');
         await db.transactions.clear();
         await renderCurrentView();
         alert('All transactions cleared!');
@@ -485,11 +543,52 @@ export function setupEventListeners() {
   }
 
   // Handle URL navigation / back button
-  window.addEventListener('popstate', () => {
+  const routeFromHash = () => {
     const hash = window.location.hash.replace('#', '') || 'dashboard';
     navigateToView(hash);
-  });
+  };
+  window.addEventListener('popstate', routeFromHash);
+  window.addEventListener('hashchange', routeFromHash);
+  if (window.location.hash) routeFromHash();
 }
+export function openTransactionModal(tx = null) {
+  const modal = document.getElementById('transaction-modal');
+  const form = document.getElementById('add-transaction-form');
+  const dateInput = document.getElementById('tx-date');
+  const modalTitle = document.getElementById('modal-title');
+  const submitBtn = document.getElementById('tx-submit-btn');
+  if (!modal || !form) return;
+
+  form.reset();
+  editingTransactionId = tx ? tx.id : null;
+
+  document.getElementById('tx-title').value = tx ? tx.title : '';
+  document.getElementById('tx-amount').value = tx ? tx.amount : '';
+  document.getElementById('tx-type').value = tx ? tx.type : 'expense';
+  document.getElementById('tx-category').value = tx ? tx.category : 'Food';
+  // Default to the ledger the user is currently viewing
+  document.getElementById('tx-context').value = tx ? tx.context : currentContext;
+  if (dateInput) {
+    dateInput.value = tx
+      ? String(tx.date || '').slice(0, 10)
+      : new Date().toISOString().split('T')[0];
+  }
+  if (modalTitle) modalTitle.textContent = tx ? 'Edit Transaction' : 'Add New Transaction';
+  if (submitBtn) submitBtn.textContent = tx ? 'Save Changes' : 'Save Transaction';
+
+  modal.classList.remove('hidden');
+  modal.classList.add('flex');
+}
+
+function closeTransactionModal() {
+  const modal = document.getElementById('transaction-modal');
+  editingTransactionId = null;
+  if (modal) {
+    modal.classList.add('hidden');
+    modal.classList.remove('flex');
+  }
+}
+
 export function setupModalListeners(onTransactionAdded) {
   const modal = document.getElementById('transaction-modal');
   const openBtn = document.getElementById('open-modal-btn');
@@ -504,27 +603,23 @@ export function setupModalListeners(onTransactionAdded) {
 
   // Open modal
   if (openBtn && modal) {
-    openBtn.addEventListener('click', () => {
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-    });
+    openBtn.addEventListener('click', () => openTransactionModal());
   }
+
+  // Close with Escape
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeTransactionModal();
+  });
 
   // Close modal with 'X' button
   if (closeBtn && modal) {
-    closeBtn.addEventListener('click', () => {
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    });
+    closeBtn.addEventListener('click', closeTransactionModal);
   }
 
   // Close modal when clicking background overlay
   if (modal) {
     modal.addEventListener('click', (e) => {
-      if (e.target === modal) {
-        modal.classList.add('hidden');
-        modal.classList.remove('flex');
-      }
+      if (e.target === modal) closeTransactionModal();
     });
   }
 
@@ -533,8 +628,8 @@ export function setupModalListeners(onTransactionAdded) {
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
 
-      const newTransaction = {
-        title: document.getElementById('tx-title').value,
+      const transaction = {
+        title: document.getElementById('tx-title').value.trim(),
         amount: parseFloat(document.getElementById('tx-amount').value),
         type: document.getElementById('tx-type').value,
         category: document.getElementById('tx-category').value,
@@ -542,14 +637,26 @@ export function setupModalListeners(onTransactionAdded) {
         date: document.getElementById('tx-date').value
       };
 
-      // Save to Dexie IndexedDB
-      await addTransaction(newTransaction);
+      if (!transaction.title) {
+        alert('Please add a description.');
+        return;
+      }
+      if (!Number.isFinite(transaction.amount) || transaction.amount <= 0) {
+        alert('Amount must be greater than zero.');
+        return;
+      }
+
+      // Save to Dexie IndexedDB (update when editing, otherwise add)
+      if (editingTransactionId) {
+        await db.transactions.update(editingTransactionId, transaction);
+      } else {
+        await addTransaction(transaction);
+      }
 
       // Reset form & hide modal
       form.reset();
       if (dateInput) dateInput.value = new Date().toISOString().split('T')[0];
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
+      closeTransactionModal();
 
       // Refresh dashboard live
       if (onTransactionAdded) {
