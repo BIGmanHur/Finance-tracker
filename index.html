@@ -25,19 +25,19 @@
     </div>
 
     <nav class="flex-1 space-y-1.5 font-medium text-sm">
-      <a href="#dashboard" data-nav="dashboard" class="nav-link flex items-center gap-3 px-3 py-2.5 rounded-xl bg-emerald-500/10 text-emerald-400 font-semibold">
+      <a href="#dashboard" data-nav="dashboard" data-i18n="nav_dashboard" class="nav-link flex items-center gap-3 px-3 py-2.5 rounded-xl bg-emerald-500/10 text-emerald-400 font-semibold">
         Dashboard
       </a>
-      <a href="#transactions" data-nav="transactions" class="nav-link flex items-center gap-3 px-3 py-2.5 rounded-xl text-slate-400 hover:text-slate-200 hover:bg-slate-800">
+      <a href="#transactions" data-nav="transactions" data-i18n="nav_transactions" class="nav-link flex items-center gap-3 px-3 py-2.5 rounded-xl text-slate-400 hover:text-slate-200 hover:bg-slate-800">
         Transactions
       </a>
-      <a href="#insights" data-nav="insights" class="nav-link flex items-center gap-3 px-3 py-2.5 rounded-xl text-slate-400 hover:text-slate-200 hover:bg-slate-800">
+      <a href="#insights" data-nav="insights" data-i18n="nav_insights" class="nav-link flex items-center gap-3 px-3 py-2.5 rounded-xl text-slate-400 hover:text-slate-200 hover:bg-slate-800">
         Insights
       </a>
-      <a href="#reports" data-nav="reports" class="nav-link flex items-center gap-3 px-3 py-2.5 rounded-xl text-slate-400 hover:text-slate-200 hover:bg-slate-800">
+      <a href="#reports" data-nav="reports" data-i18n="nav_reports" class="nav-link flex items-center gap-3 px-3 py-2.5 rounded-xl text-slate-400 hover:text-slate-200 hover:bg-slate-800">
         Reports
       </a>
-      <a href="#settings" data-nav="settings" class="nav-link flex items-center gap-3 px-3 py-2.5 rounded-xl text-slate-400 hover:text-slate-200 hover:bg-slate-800">
+      <a href="#settings" data-nav="settings" data-i18n="nav_settings" class="nav-link flex items-center gap-3 px-3 py-2.5 rounded-xl text-slate-400 hover:text-slate-200 hover:bg-slate-800">
         Settings
       </a>
     </nav>
@@ -50,18 +50,18 @@
     <header class="bg-slate-900/50 backdrop-blur border-b border-slate-800 p-4 sticky top-0 z-40 flex items-center justify-between">
       <div>
         <h1 id="page-title" class="text-lg font-bold text-white">Dashboard Overview</h1>
-        <p class="text-xs text-slate-400">Your money, saved privately on this device</p>
+        <p class="text-xs text-slate-400" data-i18n="tagline">Your money, saved privately on this device</p>
       </div>
 
       <div class="flex items-center gap-3">
         <!-- Context Switcher -->
         <div class="bg-slate-800 p-1 rounded-xl flex border border-slate-700 text-xs font-semibold">
-          <button id="btn-business" class="px-3 py-1.5 rounded-lg bg-emerald-500 text-slate-950">💼 Business</button>
-          <button id="btn-personal" class="px-3 py-1.5 rounded-lg text-slate-400 hover:text-white">🏠 Personal</button>
+          <button id="btn-business" data-i18n="business" class="px-3 py-1.5 rounded-lg bg-emerald-500 text-slate-950">💼 Business</button>
+          <button id="btn-personal" data-i18n="personal" class="px-3 py-1.5 rounded-lg text-slate-400 hover:text-white">🏠 Personal</button>
         </div>
 
         <!-- Add Transaction Button -->
-        <button id="open-modal-btn" class="bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-semibold px-3 py-1.5 rounded-lg text-xs transition-colors">
+        <button id="open-modal-btn" data-i18n="add_transaction" class="bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-semibold px-3 py-1.5 rounded-lg text-xs transition-colors">
           + Add Transaction
         </button>
       </div>
@@ -75,17 +75,17 @@
         <!-- Summary Cards -->
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
           <div class="bg-gradient-to-br from-emerald-500/15 to-slate-900 border border-emerald-500/30 p-5 rounded-2xl shadow-sm">
-            <p class="text-xs text-emerald-300 font-medium mb-1">💚 Total Income</p>
+            <p class="text-xs text-emerald-300 font-medium mb-1" data-i18n="total_income">💚 Total Income</p>
             <p id="stat-income" class="text-2xl font-bold text-emerald-400">$0.00</p>
           </div>
 
           <div class="bg-gradient-to-br from-rose-500/15 to-slate-900 border border-rose-500/30 p-5 rounded-2xl shadow-sm">
-            <p class="text-xs text-rose-300 font-medium mb-1">🔻 Total Expenses</p>
+            <p class="text-xs text-rose-300 font-medium mb-1" data-i18n="total_expenses">🔻 Total Expenses</p>
             <p id="stat-expenses" class="text-2xl font-bold text-rose-400">$0.00</p>
           </div>
 
           <div class="bg-gradient-to-br from-violet-500/15 to-slate-900 border border-violet-500/30 p-5 rounded-2xl shadow-sm">
-            <p class="text-xs text-violet-300 font-medium mb-1">✨ Net Savings</p>
+            <p class="text-xs text-violet-300 font-medium mb-1" data-i18n="net_savings">✨ Net Savings</p>
             <p id="stat-net" class="text-2xl font-bold text-sky-400">$0.00</p>
           </div>
         </div>
@@ -95,7 +95,7 @@
 
           <!-- Donut Chart Card -->
           <div class="bg-slate-900 border border-slate-800 p-5 rounded-2xl space-y-3">
-            <h3 class="font-bold text-slate-100 text-sm">Spending Distribution</h3>
+            <h3 class="font-bold text-slate-100 text-sm" data-i18n="spending_distribution">Spending Distribution</h3>
             <div class="relative h-64 w-full">
               <canvas id="chart-donut"></canvas>
             </div>
@@ -103,7 +103,7 @@
 
           <!-- Line Chart Card -->
           <div class="bg-slate-900 border border-slate-800 p-5 rounded-2xl space-y-3">
-            <h3 class="font-bold text-slate-100 text-sm">Spending Trend</h3>
+            <h3 class="font-bold text-slate-100 text-sm" data-i18n="spending_trend">Spending Trend</h3>
             <div class="relative h-64 w-full">
               <canvas id="chart-line"></canvas>
             </div>
@@ -112,7 +112,7 @@
         </div>
 
         <div class="bg-slate-900 border border-slate-800 p-5 rounded-2xl space-y-3">
-          <h3 class="font-bold text-slate-100 text-sm">Recent Transactions</h3>
+          <h3 class="font-bold text-slate-100 text-sm" data-i18n="recent_transactions">Recent Transactions</h3>
           <div id="transactions-list" class="space-y-2"></div>
         </div>
 
@@ -121,7 +121,7 @@
     <!-- TRANSACTIONS VIEW -->
 <section id="view-transactions" class="page-view space-y-6 hidden">
   <div class="flex justify-between items-center mb-6">
-    <h2 class="text-xl font-bold text-slate-100">All Transactions</h2>
+    <h2 class="text-xl font-bold text-slate-100" data-i18n="all_transactions">All Transactions</h2>
   </div>
 
   <div class="bg-slate-900 border border-slate-800 p-4 rounded-2xl shadow-lg">
@@ -133,15 +133,15 @@
 
     <!-- INSIGHTS VIEW -->
 <section id="view-insights" class="page-view space-y-6 hidden">
-  <h2 class="text-xl font-bold text-slate-100">Insights</h2>
-  <p class="text-slate-400">Financial insights and recommendations.</p>
+  <h2 class="text-xl font-bold text-slate-100" data-i18n="nav_insights">Insights</h2>
+  <p class="text-slate-400" data-i18n="insights_sub">Financial insights and recommendations.</p>
   <div id="insights-container"></div>
 </section>
 
 <!-- REPORTS VIEW -->
 <section id="view-reports" class="page-view space-y-6 hidden">
-  <h2 class="text-xl font-bold text-slate-100">Reports</h2>
-  <p class="text-slate-400">Export and view monthly reports.</p>
+  <h2 class="text-xl font-bold text-slate-100" data-i18n="nav_reports">Reports</h2>
+  <p class="text-slate-400" data-i18n="reports_sub">Export and view monthly reports.</p>
   <div id="reports-container"></div>
 </section>
 
@@ -149,28 +149,50 @@
       <!-- SETTINGS VIEW -->
     <!-- SETTINGS VIEW -->
     <section id="view-settings" class="page-view space-y-6 hidden">
-      <h2 class="text-xl font-bold text-slate-100">Settings</h2>
-      <p class="text-slate-400">App settings and currency configuration.</p>
+      <h2 class="text-xl font-bold text-slate-100" data-i18n="nav_settings">Settings</h2>
+      <p class="text-slate-400" data-i18n="settings_sub">App settings and currency configuration.</p>
 
+
+
+      <!-- Language Card -->
+      <div class="bg-slate-900 border border-slate-800 p-6 rounded-xl shadow-xl space-y-3">
+        <div>
+          <h3 class="text-lg font-bold text-slate-100" data-i18n="language">🌐 Language</h3>
+          <p class="text-sm text-slate-400" data-i18n="language_hint">Choose the language for the app interface. Your transactions stay exactly as you entered them.</p>
+        </div>
+        <select id="language-select" aria-label="Language" class="w-full sm:w-72 bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-100 focus:outline-none focus:border-emerald-500">
+          <option value="en">English</option>
+          <option value="es">Español</option>
+          <option value="fr">Français</option>
+          <option value="pt">Português</option>
+          <option value="ar">العربية</option>
+          <option value="sw">Kiswahili</option>
+          <option value="hi">हिन्दी</option>
+          <option value="id">Bahasa Indonesia</option>
+          <option value="bn">বাংলা</option>
+          <option value="ur">اردو</option>
+          <option value="fil">Filipino</option>
+        </select>
+      </div>
 
       <!-- Premium Card -->
       <div class="bg-slate-900 border border-emerald-500/40 p-6 rounded-xl shadow-xl space-y-4">
         <div>
-          <h3 class="text-lg font-bold text-slate-100">⭐ Premium</h3>
-          <p id="premium-status" class="text-sm text-slate-400">Checking your plan…</p>
+          <h3 class="text-lg font-bold text-slate-100" data-i18n="premium">⭐ Premium</h3>
+          <p id="premium-status" class="text-sm text-slate-400" data-i18n="checking_plan">Checking your plan…</p>
         </div>
         <ul class="text-sm text-slate-300 space-y-1">
-          <li>✅ Unlimited transactions (Regular stops at 30)</li>
-          <li>✅ Insights and Reports</li>
-          <li>✅ CSV export &amp; import for backup and tax time</li>
-          <li>✅ Founding offer: $24 for 6 months, first 20 freelancers</li>
+          <li data-i18n="premium_unlimited">✅ Unlimited transactions (Regular stops at 30)</li>
+          <li data-i18n="premium_insights_reports">✅ Insights and Reports</li>
+          <li data-i18n="premium_csv">✅ CSV export &amp; import for backup and tax time</li>
+          <li data-i18n="premium_founding">✅ Founding offer: $24 for 6 months, first 20 freelancers</li>
         </ul>
         <div class="flex flex-wrap gap-3">
-          <a id="buy-premium-btn" target="_blank" rel="noopener" class="px-4 py-2 bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-semibold rounded-lg text-sm">Buy Premium — $24 for 6 months</a>
+          <a id="buy-premium-btn" data-i18n="buy_premium" target="_blank" rel="noopener" class="px-4 py-2 bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-semibold rounded-lg text-sm">Buy Premium — $24 for 6 months</a>
         </div>
         <div class="flex flex-wrap gap-3 items-center">
-          <input id="unlock-code-input" type="text" placeholder="Enter unlock code from your purchase" class="flex-1 min-w-56 bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-100 focus:outline-none focus:border-emerald-500">
-          <button id="activate-premium-btn" type="button" class="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-semibold rounded-lg text-sm">Activate Premium</button>
+          <input id="unlock-code-input" type="text" data-i18n-placeholder="unlock_placeholder" placeholder="Enter unlock code from your purchase" class="flex-1 min-w-56 bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-100 focus:outline-none focus:border-emerald-500">
+          <button id="activate-premium-btn" data-i18n="activate_premium" type="button" class="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-semibold rounded-lg text-sm">Activate Premium</button>
         </div>
         <p id="premium-message" class="text-sm text-emerald-400"></p>
       </div>
@@ -179,33 +201,33 @@
      <!-- Data Backup & CSV Export Card -->
 <div class="bg-slate-900 border border-slate-800 p-6 rounded-xl shadow-xl space-y-4">
   <div>
-    <h3 class="text-lg font-bold text-slate-100">Data Management</h3>
-    <p class="text-sm text-slate-400">Export your financial records or restore them from a CSV file.</p>
+    <h3 class="text-lg font-bold text-slate-100" data-i18n="data_management">Data Management</h3>
+    <p class="text-sm text-slate-400" data-i18n="data_management_sub">Export your financial records or restore them from a CSV file.</p>
   </div>
 
   <div class="flex flex-wrap gap-4 pt-2">
     <!-- Export Button -->
     <button
-      id="export-csv-btn"
+      id="export-csv-btn" data-i18n="export_csv"
       class="px-4 py-2 bg-emerald-600 hover:bg-emerald-500 text-white font-semibold rounded-lg text-sm transition-colors">
       📥 Export to CSV
     </button>
 
     <!-- Import Button -->
     <button
-      id="import-csv-btn"
+      id="import-csv-btn" data-i18n="import_csv"
       class="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-semibold rounded-lg text-sm transition-colors">
       📤 Import from CSV
     </button>
 
     <button
-      id="btn-clear-db"
+      id="btn-clear-db" data-i18n="start_fresh"
       class="px-4 py-2 bg-rose-600 hover:bg-rose-500 text-white font-semibold rounded-lg text-sm transition-colors">
       Start fresh (clear all data)
     </button>
 
     <!-- Hidden File Input for Browser Upload -->
-    <input type="file" id="csv-file-input" accept=".csv" class="hidden" aria-label="Upload CSV file" title="Upload CSV file">
+    <input type="file" id="csv-file-input" accept=".csv" class="hidden" data-i18n-aria="upload_csv" data-i18n-title="upload_csv" aria-label="Upload CSV file" title="Upload CSV file">
   </div>
 </div>
       </div>
@@ -214,11 +236,11 @@
   </main>
 <!-- MOBILE BOTTOM NAVIGATION -->
 <nav class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-slate-900/95 backdrop-blur border-t border-slate-800 grid grid-cols-5 text-[11px] font-medium">
-  <a href="#dashboard" data-nav="dashboard" class="nav-link flex flex-col items-center gap-0.5 py-2.5 text-emerald-400 font-semibold"><span>Home</span></a>
-  <a href="#transactions" data-nav="transactions" class="nav-link flex flex-col items-center gap-0.5 py-2.5 text-slate-400"><span>History</span></a>
-  <a href="#insights" data-nav="insights" class="nav-link flex flex-col items-center gap-0.5 py-2.5 text-slate-400"><span>Insights</span></a>
-  <a href="#reports" data-nav="reports" class="nav-link flex flex-col items-center gap-0.5 py-2.5 text-slate-400"><span>Reports</span></a>
-  <a href="#settings" data-nav="settings" class="nav-link flex flex-col items-center gap-0.5 py-2.5 text-slate-400"><span>Settings</span></a>
+  <a href="#dashboard" data-nav="dashboard" class="nav-link flex flex-col items-center gap-0.5 py-2.5 text-emerald-400 font-semibold"><span data-i18n="nav_home">Home</span></a>
+  <a href="#transactions" data-nav="transactions" class="nav-link flex flex-col items-center gap-0.5 py-2.5 text-slate-400"><span data-i18n="nav_history">History</span></a>
+  <a href="#insights" data-nav="insights" class="nav-link flex flex-col items-center gap-0.5 py-2.5 text-slate-400"><span data-i18n="nav_insights">Insights</span></a>
+  <a href="#reports" data-nav="reports" class="nav-link flex flex-col items-center gap-0.5 py-2.5 text-slate-400"><span data-i18n="nav_reports">Reports</span></a>
+  <a href="#settings" data-nav="settings" class="nav-link flex flex-col items-center gap-0.5 py-2.5 text-slate-400"><span data-i18n="nav_settings">Settings</span></a>
 </nav>
 
 <!-- ADD TRANSACTION MODAL -->
@@ -227,8 +249,8 @@
     
     <!-- Modal Header -->
     <div class="flex items-center justify-between pb-4 border-b border-slate-800">
-      <h3 id="modal-title" class="text-lg font-semibold text-slate-100">Add New Transaction</h3>
-      <button id="close-modal-btn" type="button" aria-label="Close modal" class="text-slate-400 hover:text-slate-200 text-xl font-bold p-1">&times;</button>
+      <h3 id="modal-title" data-i18n="add_new_transaction" class="text-lg font-semibold text-slate-100">Add New Transaction</h3>
+      <button id="close-modal-btn" type="button" data-i18n-aria="close_modal" aria-label="Close modal" class="text-slate-400 hover:text-slate-200 text-xl font-bold p-1">&times;</button>
     </div>
 
     <!-- Transaction Form -->
@@ -236,17 +258,17 @@
       
       <!-- Title -->
       <div>
-      <label for="tx-title-preset" class="block text-xs font-medium text-slate-400 mb-1">Description / Title</label>
-      <select id="tx-title-preset" title="Choose a common description" class="w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-100 focus:outline-none focus:border-emerald-500 mb-2">
-        <option value="">Choose a common description…</option>
-        <option value="Client Payment">Client Payment</option>
-        <option value="Supermarket Groceries">Supermarket Groceries</option>
-        <option value="Office Rent &amp; Supplies">Office Rent &amp; Supplies</option>
-        <option value="Monthly Salary">Monthly Salary</option>
-        <option value="Electricity &amp; Utilities">Electricity &amp; Utilities</option>
-        <option value="Freelance Services">Freelance Services</option>
-        <option value="Transport">Transport</option>
-        <option value="Phone &amp; Internet">Phone &amp; Internet</option>
+      <label for="tx-title-preset" data-i18n="description_title" class="block text-xs font-medium text-slate-400 mb-1">Description / Title</label>
+      <select id="tx-title-preset" data-i18n-title="choose_description" title="Choose a common description" class="w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-100 focus:outline-none focus:border-emerald-500 mb-2">
+        <option value="" data-i18n="choose_description">Choose a common description…</option>
+        <option value="Client Payment" data-i18n="preset_client_payment">Client Payment</option>
+        <option value="Supermarket Groceries" data-i18n="preset_groceries">Supermarket Groceries</option>
+        <option value="Office Rent &amp; Supplies" data-i18n="preset_office_rent">Office Rent &amp; Supplies</option>
+        <option value="Monthly Salary" data-i18n="preset_salary">Monthly Salary</option>
+        <option value="Electricity &amp; Utilities" data-i18n="preset_utilities">Electricity &amp; Utilities</option>
+        <option value="Freelance Services" data-i18n="preset_freelance">Freelance Services</option>
+        <option value="Transport" data-i18n="preset_transport">Transport</option>
+        <option value="Phone &amp; Internet" data-i18n="preset_phone">Phone &amp; Internet</option>
       </select>
       <input 
         type="text" 
@@ -254,7 +276,7 @@
         name="tx-title" 
         list="tx-suggestions" 
         required 
-        placeholder="…or type your own description" 
+        data-i18n-placeholder="type_own_description" placeholder="…or type your own description" 
         class="w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-100 focus:outline-none focus:border-emerald-500"
       />
       <datalist id="tx-suggestions">
@@ -270,15 +292,15 @@
       <!-- Amount & Type -->
       <div class="grid grid-cols-2 gap-3">
         <div>
-          <label for="tx-amount" class="block text-xs font-medium text-slate-400 mb-1">Amount ($)</label>
+          <label for="tx-amount" data-i18n="amount" class="block text-xs font-medium text-slate-400 mb-1">Amount ($)</label>
           <input type="number" id="tx-amount" name="tx-amount" step="0.01" min="0.01" required placeholder="0.00" 
             class="w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-100 focus:outline-none focus:border-emerald-500">
         </div>
         <div>
-          <label for="tx-type" class="block text-xs font-medium text-slate-400 mb-1">Type</label>
+          <label for="tx-type" data-i18n="type" class="block text-xs font-medium text-slate-400 mb-1">Type</label>
           <select id="tx-type" name="tx-type" title="Transaction Type" class="w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-100 focus:outline-none focus:border-emerald-500">
-            <option value="expense">Expense</option>
-            <option value="income">Income</option>
+            <option value="expense" data-i18n="expense">Expense</option>
+            <option value="income" data-i18n="income">Income</option>
           </select>
         </div>
       </div>
@@ -286,46 +308,46 @@
       <!-- Category & Context -->
       <div class="grid grid-cols-2 gap-3">
         <div>
-          <label for="tx-category" class="block text-xs font-medium text-slate-400 mb-1">Category</label>
+          <label for="tx-category" data-i18n="category" class="block text-xs font-medium text-slate-400 mb-1">Category</label>
           <select id="tx-category" name="tx-category" title="Transaction Category" class="w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-100 focus:outline-none focus:border-emerald-500">
-            <option value="Food">Food</option>
-            <option value="Transport">Transport</option>
-            <option value="Rent">Rent</option>
-            <option value="Utilities">Utilities</option>
-            <option value="Phone &amp; Internet">Phone &amp; Internet</option>
-            <option value="Bank &amp; Transfer Fees">Bank &amp; Transfer Fees</option>
-            <option value="Education">Education</option>
-            <option value="Savings &amp; Investments">Savings &amp; Investments</option>
-            <option value="Software &amp; Subscriptions">Software &amp; Subscriptions</option>
-            <option value="Taxes">Taxes</option>
-            <option value="Stock / Inventory">Stock / Inventory</option>
-            <option value="Loan Repayment">Loan Repayment</option>
-            <option value="Services">Services</option>
-            <option value="Salary">Salary</option>
-            <option value="Sales">Sales</option>
-            <option value="Freelance">Freelance</option>
-            <option value="Other">Other</option>
+            <option value="Food" data-i18n="cat_Food">Food</option>
+            <option value="Transport" data-i18n="cat_Transport">Transport</option>
+            <option value="Rent" data-i18n="cat_Rent">Rent</option>
+            <option value="Utilities" data-i18n="cat_Utilities">Utilities</option>
+            <option value="Phone &amp; Internet" data-i18n="cat_Phone & Internet">Phone &amp; Internet</option>
+            <option value="Bank &amp; Transfer Fees" data-i18n="cat_Bank & Transfer Fees">Bank &amp; Transfer Fees</option>
+            <option value="Education" data-i18n="cat_Education">Education</option>
+            <option value="Savings &amp; Investments" data-i18n="cat_Savings & Investments">Savings &amp; Investments</option>
+            <option value="Software &amp; Subscriptions" data-i18n="cat_Software & Subscriptions">Software &amp; Subscriptions</option>
+            <option value="Taxes" data-i18n="cat_Taxes">Taxes</option>
+            <option value="Stock / Inventory" data-i18n="cat_Stock / Inventory">Stock / Inventory</option>
+            <option value="Loan Repayment" data-i18n="cat_Loan Repayment">Loan Repayment</option>
+            <option value="Services" data-i18n="cat_Services">Services</option>
+            <option value="Salary" data-i18n="cat_Salary">Salary</option>
+            <option value="Sales" data-i18n="cat_Sales">Sales</option>
+            <option value="Freelance" data-i18n="cat_Freelance">Freelance</option>
+            <option value="Other" data-i18n="cat_Other">Other</option>
           </select>
         </div>
         <div>
-          <label for="tx-context" class="block text-xs font-medium text-slate-400 mb-1">Context</label>
+          <label for="tx-context" data-i18n="context" class="block text-xs font-medium text-slate-400 mb-1">Context</label>
           <select id="tx-context" name="tx-context" title="Transaction Context" class="w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-100 focus:outline-none focus:border-emerald-500">
-            <option value="business">Business</option>
-            <option value="personal">Personal</option>
+            <option value="business" data-i18n="business">Business</option>
+            <option value="personal" data-i18n="personal">Personal</option>
           </select>
         </div>
       </div>
 
       <!-- Date -->
       <div>
-        <label for="tx-date" class="block text-xs font-medium text-slate-400 mb-1">Date</label>
+        <label for="tx-date" data-i18n="date" class="block text-xs font-medium text-slate-400 mb-1">Date</label>
         <input type="date" id="tx-date" name="tx-date" title="Transaction Date" required 
           class="w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-100 focus:outline-none focus:border-emerald-500">
       </div>
 
       <!-- Submit Button -->
       <div class="pt-2">
-        <button type="submit" id="tx-submit-btn" class="w-full bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-semibold py-2.5 rounded-lg text-sm transition-colors">
+        <button type="submit" id="tx-submit-btn" data-i18n="save_transaction" class="w-full bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-semibold py-2.5 rounded-lg text-sm transition-colors">
           Save Transaction
         </button>
       </div>
@@ -337,13 +359,13 @@
 <!-- UPGRADE MODAL -->
 <div id="upgrade-modal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm items-center justify-center p-4">
   <div class="bg-slate-900 border border-emerald-500/40 rounded-xl w-full max-w-md p-6 shadow-2xl relative space-y-4 text-center">
-    <button id="close-upgrade-btn" type="button" aria-label="Close" class="absolute top-3 right-4 text-slate-400 hover:text-slate-200 text-xl font-bold">&times;</button>
+    <button id="close-upgrade-btn" type="button" data-i18n-aria="close" aria-label="Close" class="absolute top-3 end-4 text-slate-400 hover:text-slate-200 text-xl font-bold">&times;</button>
     <p class="text-4xl">⭐</p>
-    <h3 class="text-lg font-bold text-slate-100">Upgrade to Premium</h3>
+    <h3 class="text-lg font-bold text-slate-100" data-i18n="upgrade_title">Upgrade to Premium</h3>
     <p id="upgrade-reason" class="text-sm text-slate-400"></p>
-    <p class="text-sm text-slate-300">Founding offer for the first 20 freelancers:<br><strong class="text-emerald-400 text-xl">$24 for 6 months</strong><br>Unlimited transactions, Insights, Reports, and CSV export/import.</p>
-    <a id="upgrade-buy-btn" target="_blank" rel="noopener" class="block w-full bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-semibold py-2.5 rounded-lg text-sm">Buy Premium — $24 for 6 months</a>
-    <button id="upgrade-have-code" type="button" class="text-sm text-slate-400 hover:text-slate-200 underline">I already have an unlock code</button>
+    <p class="text-sm text-slate-300"><span data-i18n="upgrade_founding_intro">Founding offer for the first 20 freelancers:</span><br><strong class="text-emerald-400 text-xl" data-i18n="price_months">$24 for 6 months</strong><br><span data-i18n="upgrade_features">Unlimited transactions, Insights, Reports, and CSV export/import.</span></p>
+    <a id="upgrade-buy-btn" data-i18n="buy_premium" target="_blank" rel="noopener" class="block w-full bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-semibold py-2.5 rounded-lg text-sm">Buy Premium — $24 for 6 months</a>
+    <button id="upgrade-have-code" data-i18n="have_code" type="button" class="text-sm text-slate-400 hover:text-slate-200 underline">I already have an unlock code</button>
   </div>
 </div>
 </body>
