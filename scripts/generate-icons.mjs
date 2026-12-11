@@ -63,8 +63,12 @@ function pixel(u, v) {
   return VIOLET;
 }
 
-const out = process.argv[2] || 'dist';
-mkdirSync(out, { recursive: true });
-writeFileSync(`${out}/icon-192.png`, png(192, pixel));
-writeFileSync(`${out}/icon-512.png`, png(512, pixel));
-console.log('install icons generated');
+export function generateIcons(out = 'dist') {
+  mkdirSync(out, { recursive: true });
+  writeFileSync(`${out}/icon-192.png`, png(192, pixel));
+  writeFileSync(`${out}/icon-512.png`, png(512, pixel));
+}
+if (import.meta.url === `file://${process.argv[1]}`) {
+  generateIcons(process.argv[2] || 'dist');
+  console.log('install icons generated');
+}
