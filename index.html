@@ -72,6 +72,16 @@
       <!-- DASHBOARD VIEW -->
       <section id="view-dashboard" class="page-view space-y-6">
 
+        <!-- Sample data banner (first run only) -->
+        <div id="sample-banner" class="hidden bg-amber-500/10 border border-amber-500/40 p-4 rounded-2xl space-y-3">
+          <p class="text-sm font-bold text-amber-300" data-i18n="sample_title">👀 You're viewing sample data</p>
+          <p class="text-xs text-slate-300" data-i18n="sample_hint">These figures are just examples so you can explore. Start with your own money to clear them to zero.</p>
+          <div class="flex flex-wrap gap-2">
+            <button id="sample-start-btn" class="bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-semibold px-4 py-2 rounded-lg text-sm" data-i18n="sample_start">Start with my own money</button>
+            <button id="sample-keep-btn" class="bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold px-4 py-2 rounded-lg text-sm" data-i18n="sample_keep">Keep exploring</button>
+          </div>
+        </div>
+
         <!-- Summary Cards -->
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
           <div class="bg-gradient-to-br from-emerald-500/15 to-slate-900 border border-emerald-500/30 p-5 rounded-2xl shadow-sm">

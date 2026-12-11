@@ -279,6 +279,34 @@ export function setupInstallListener() {
   });
 }
 
+export function setupSampleBanner() {
+  const banner = document.getElementById('sample-banner');
+  if (!banner) return;
+  const isSample = localStorage.getItem('financeTrackerSample') === '1';
+  const dismissed = sessionStorage.getItem('financeTrackerSampleDismissed') === '1';
+  if (!isSample || dismissed) { banner.classList.add('hidden'); return; }
+  banner.classList.remove('hidden');
+  const startBtn = document.getElementById('sample-start-btn');
+  const keepBtn = document.getElementById('sample-keep-btn');
+  if (startBtn && !startBtn.dataset.wired) {
+    startBtn.dataset.wired = '1';
+    startBtn.addEventListener('click', async () => {
+      localStorage.removeItem('financeTrackerSample');
+      localStorage.setItem('financeTrackerSeeded', '1');
+      await db.transactions.clear();
+      banner.classList.add('hidden');
+      await renderCurrentView();
+    });
+  }
+  if (keepBtn && !keepBtn.dataset.wired) {
+    keepBtn.dataset.wired = '1';
+    keepBtn.addEventListener('click', () => {
+      sessionStorage.setItem('financeTrackerSampleDismissed', '1');
+      banner.classList.add('hidden');
+    });
+  }
+}
+
 const CURRENCY = '$';
 let currentContext = 'business';
 let activeView = 'dashboard';
@@ -702,6 +730,7 @@ export function setupEventListeners() {
     clearDbBtn.addEventListener('click', async () => {
       if (confirm(t('clear_confirm'))) {
         localStorage.setItem('financeTrackerSeeded', '1');
+        localStorage.removeItem('financeTrackerSample');
         await db.transactions.clear();
         await renderCurrentView();
         alert(t('cleared'));
