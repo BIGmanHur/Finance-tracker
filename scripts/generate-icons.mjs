@@ -63,7 +63,8 @@ function pixel(u, v) {
   return VIOLET;
 }
 
-mkdirSync('public', { recursive: true });
-writeFileSync('public/icon-192.png', png(192, pixel));
-writeFileSync('public/icon-512.png', png(512, pixel));
+const out = process.argv[2] || 'dist';
+mkdirSync(out, { recursive: true });
+writeFileSync(`${out}/icon-192.png`, png(192, pixel));
+writeFileSync(`${out}/icon-512.png`, png(512, pixel));
 console.log('install icons generated');
