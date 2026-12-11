@@ -150,6 +150,29 @@
       <h2 class="text-xl font-bold text-slate-100">Settings</h2>
       <p class="text-slate-400">App settings and currency configuration.</p>
 
+
+      <!-- Premium Card -->
+      <div class="bg-slate-900 border border-emerald-500/40 p-6 rounded-xl shadow-xl space-y-4">
+        <div>
+          <h3 class="text-lg font-bold text-slate-100">⭐ Premium</h3>
+          <p id="premium-status" class="text-sm text-slate-400">Checking your plan…</p>
+        </div>
+        <ul class="text-sm text-slate-300 space-y-1">
+          <li>✅ Unlimited transactions (Regular stops at 30)</li>
+          <li>✅ Insights and Reports</li>
+          <li>✅ CSV export &amp; import for backup and tax time</li>
+          <li>✅ Founding offer: $24 for 6 months, first 20 freelancers</li>
+        </ul>
+        <div class="flex flex-wrap gap-3">
+          <a id="buy-premium-btn" target="_blank" rel="noopener" class="px-4 py-2 bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-semibold rounded-lg text-sm">Buy Premium — $24 for 6 months</a>
+        </div>
+        <div class="flex flex-wrap gap-3 items-center">
+          <input id="unlock-code-input" type="text" placeholder="Enter unlock code from your purchase" class="flex-1 min-w-56 bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-100 focus:outline-none focus:border-emerald-500">
+          <button id="activate-premium-btn" type="button" class="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-semibold rounded-lg text-sm">Activate Premium</button>
+        </div>
+        <p id="premium-message" class="text-sm text-emerald-400"></p>
+      </div>
+
       <!-- Data Backup & CSV Export Card -->
      <!-- Data Backup & CSV Export Card -->
 <div class="bg-slate-900 border border-slate-800 p-6 rounded-xl shadow-xl space-y-4">
@@ -304,6 +327,19 @@
       </div>
 
     </form>
+  </div>
+</div>
+
+<!-- UPGRADE MODAL -->
+<div id="upgrade-modal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm items-center justify-center p-4">
+  <div class="bg-slate-900 border border-emerald-500/40 rounded-xl w-full max-w-md p-6 shadow-2xl relative space-y-4 text-center">
+    <button id="close-upgrade-btn" type="button" aria-label="Close" class="absolute top-3 right-4 text-slate-400 hover:text-slate-200 text-xl font-bold">&times;</button>
+    <p class="text-4xl">⭐</p>
+    <h3 class="text-lg font-bold text-slate-100">Upgrade to Premium</h3>
+    <p id="upgrade-reason" class="text-sm text-slate-400"></p>
+    <p class="text-sm text-slate-300">Founding offer for the first 20 freelancers:<br><strong class="text-emerald-400 text-xl">$24 for 6 months</strong><br>Unlimited transactions, Insights, Reports, and CSV export/import.</p>
+    <a id="upgrade-buy-btn" target="_blank" rel="noopener" class="block w-full bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-semibold py-2.5 rounded-lg text-sm">Buy Premium — $24 for 6 months</a>
+    <button id="upgrade-have-code" type="button" class="text-sm text-slate-400 hover:text-slate-200 underline">I already have an unlock code</button>
   </div>
 </div>
 </body>
