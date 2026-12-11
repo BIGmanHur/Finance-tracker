@@ -1,6 +1,6 @@
 import '../src/styles.css';
 import { db, addTransaction } from './db.js';
-import { renderCurrentView, setupEventListeners, navigateToView, setupModalListeners, setupImportExportListeners, setupPremiumListeners, setupLanguageListener, setupInstallListener } from './ui.js';
+import { renderCurrentView, setupEventListeners, navigateToView, setupModalListeners, setupImportExportListeners, setupPremiumListeners, setupLanguageListener, setupInstallListener, setupSampleBanner } from './ui.js';
 import { initLanguage } from './i18n.js';
 
 async function initApp() {
@@ -12,6 +12,7 @@ async function initApp() {
   setupEventListeners();
   setupLanguageListener();
   setupInstallListener();
+  setupSampleBanner();
   setupModalListeners(() => {
     renderCurrentView(); // Re-renders the active view whenever a transaction is saved
   });
@@ -59,6 +60,8 @@ async function initApp() {
         context: 'personal'
       });
       localStorage.setItem('financeTrackerSeeded', '1');
+      localStorage.setItem('financeTrackerSample', '1');
+      setupSampleBanner();
     } else {
       localStorage.setItem('financeTrackerSeeded', '1');
     }
