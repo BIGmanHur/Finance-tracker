@@ -3,8 +3,9 @@ import { db, addTransaction, getFinancialSummary, getTransactionsByContext } fro
 
 // 1. Render Insights Overview
 export async function renderInsightsView() {
-  const container = document.getElementById('insights-container'); // Adjust to your actual HTML container ID
+  const container = document.getElementById('insights-container');
   if (!container) return;
+  if (!isPremium()) { container.innerHTML = upgradeCardHtml('Insights'); return; }
 
   try {
     const transactions = await db.transactions.toArray();
@@ -68,8 +69,9 @@ export async function renderInsightsView() {
 
 // 2. Render Report Overview
 export async function renderReportsView() {
-  const container = document.getElementById('reports-container'); // Adjust to your actual HTML container ID
+  const container = document.getElementById('reports-container');
   if (!container) return;
+  if (!isPremium()) { container.innerHTML = upgradeCardHtml('Reports'); return; }
 
   try {
     const transactions = await db.transactions.orderBy('date').reverse().toArray();
@@ -116,6 +118,121 @@ export async function renderReportsView() {
     console.error('Error rendering reports:', error);
   }
 }
+
+// --- PREMIUM (founding offer: $24 for 6 months) ---
+export const PREMIUM_PRICE = '$24';
+export const PREMIUM_MONTHS = 6;
+export const FREE_TRANSACTION_LIMIT = 30;
+// TODO(Leon): replace with your Gumroad product link, e.g. 'https://yourname.gumroad.com/l/finance-tracker'
+export const PAYMENT_URL = 'https://lyonheart172.gumroad.com/l/cjciju';
+const PREMIUM_UNTIL_KEY = 'financeTrackerPremiumUntil';
+const USED_CODE_HASHES_KEY = 'financeTrackerUsedUnlockCodeHashes';
+// SHA-256 hashes of unlock codes delivered to buyers after payment.
+// The codes themselves are never stored in the app. Add a new hash here
+// when a new cohort/renewal code is issued; each code can be activated
+// only once per device, so re-entering it cannot stack extra months.
+const UNLOCK_CODE_HASHES = [
+  'e04fd4638e61c315d594c7bed887f5e04d2b9a842826f66d56c91e7afa803f82', // founding cohort
+];
+
+export function premiumUntil() {
+  const raw = localStorage.getItem(PREMIUM_UNTIL_KEY);
+  const until = raw ? new Date(raw) : null;
+  return until && !Number.isNaN(until.getTime()) ? until : null;
+}
+export function isPremium() {
+  const until = premiumUntil();
+  return !!until && until.getTime() > Date.now();
+}
+async function sha256Hex(text) {
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+  return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, '0')).join('');
+}
+export async function activatePremium(code) {
+  const clean = String(code || '').trim().toUpperCase();
+  if (!clean) return { ok: false, message: 'Enter your unlock code first.' };
+  const hash = await sha256Hex(clean);
+  if (!UNLOCK_CODE_HASHES.includes(hash)) {
+    return { ok: false, message: 'That code is not valid. Check it and try again.' };
+  }
+  let used = [];
+  try { used = JSON.parse(localStorage.getItem(USED_CODE_HASHES_KEY) || '[]'); } catch { used = []; }
+  if (!Array.isArray(used)) used = [];
+  if (used.includes(hash)) {
+    const until = premiumUntil();
+    return {
+      ok: false,
+      message: isPremium()
+        ? `Premium is already active until ${until.toLocaleDateString()}. This code has already been activated on this device.`
+        : 'This code has already been activated on this device. A new purchase gives you a new code.',
+    };
+  }
+  const base = isPremium() ? premiumUntil() : new Date();
+  const until = new Date(base);
+  until.setMonth(until.getMonth() + PREMIUM_MONTHS);
+  localStorage.setItem(PREMIUM_UNTIL_KEY, until.toISOString());
+  localStorage.setItem(USED_CODE_HASHES_KEY, JSON.stringify([...used, hash]));
+  return { ok: true, until };
+}
+export function showUpgrade(reason = '') {
+  const modal = document.getElementById('upgrade-modal');
+  const reasonEl = document.getElementById('upgrade-reason');
+  if (reasonEl) reasonEl.textContent = reason;
+  if (modal) { modal.classList.remove('hidden'); modal.classList.add('flex'); }
+}
+function closeUpgrade() {
+  const modal = document.getElementById('upgrade-modal');
+  if (modal) { modal.classList.add('hidden'); modal.classList.remove('flex'); }
+}
+function upgradeCardHtml(feature) {
+  return `<div class="bg-slate-900 border border-emerald-500/40 p-6 rounded-2xl space-y-3 text-center">
+    <p class="text-3xl">⭐</p>
+    <h3 class="text-lg font-bold text-slate-100">${feature} is a Premium feature</h3>
+    <p class="text-sm text-slate-400">Founding offer for the first 20 freelancers: <strong class="text-emerald-400">$24 for 6 months</strong> — unlimited transactions, Insights, Reports, and CSV export/import. Your data stays safe either way.</p>
+    <button type="button" data-upgrade class="px-4 py-2 bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-semibold rounded-lg text-sm">Upgrade to Premium</button>
+  </div>`;
+}
+export async function renderPremiumStatus() {
+  const el = document.getElementById('premium-status');
+  if (!el) return;
+  const count = await db.transactions.count();
+  if (isPremium()) {
+    el.innerHTML = `⭐ <strong class="text-emerald-400">Premium active</strong> until ${premiumUntil().toLocaleDateString()}. Unlimited transactions, Insights, Reports and CSV export/import are unlocked.`;
+  } else {
+    const expired = premiumUntil();
+    el.innerHTML = `${expired ? `Your Premium expired on ${expired.toLocaleDateString()}. ` : ''}You are on <strong>Regular</strong>: ${count} of ${FREE_TRANSACTION_LIMIT} free transactions used. Premium is <strong class="text-emerald-400">$24 for 6 months</strong> (founding offer, first 20 freelancers).`;
+  }
+  const buy = document.getElementById('buy-premium-btn');
+  if (buy) {
+    if (PAYMENT_URL) { buy.href = PAYMENT_URL; buy.classList.remove('opacity-50','pointer-events-none'); buy.textContent = 'Buy Premium — $24 for 6 months'; }
+    else { buy.removeAttribute('href'); buy.classList.add('opacity-50','pointer-events-none'); buy.textContent = 'Buy Premium — $24 (payment link coming soon)'; }
+  }
+}
+export function setupPremiumListeners() {
+  document.addEventListener('click', (e) => {
+    if (e.target.closest('[data-upgrade]')) showUpgrade();
+    if (e.target.closest('#close-upgrade-btn') || e.target.id === 'upgrade-modal') closeUpgrade();
+    if (e.target.closest('#upgrade-have-code')) {
+      closeUpgrade();
+      navigateToView('settings');
+      setTimeout(() => document.getElementById('unlock-code-input')?.focus(), 50);
+    }
+  });
+  const buyModal = document.getElementById('upgrade-buy-btn');
+  if (buyModal) {
+    if (PAYMENT_URL) { buyModal.href = PAYMENT_URL; buyModal.textContent = 'Buy Premium — $24 for 6 months'; }
+    else { buyModal.removeAttribute('href'); buyModal.classList.add('opacity-50','pointer-events-none'); buyModal.textContent = 'Payment link coming soon'; }
+  }
+  const activateBtn = document.getElementById('activate-premium-btn');
+  if (activateBtn) activateBtn.addEventListener('click', async () => {
+    const input = document.getElementById('unlock-code-input');
+    const msg = document.getElementById('premium-message');
+    const result = await activatePremium(input?.value);
+    if (msg) msg.textContent = result.ok ? `⭐ Premium activated until ${result.until.toLocaleDateString()}. Enjoy!` : result.message;
+    if (result.ok) { if (input) input.value = ''; await renderPremiumStatus(); await renderCurrentView(); }
+  });
+}
+
 const CURRENCY = '$';
 let currentContext = 'business';
 let activeView = 'dashboard';
@@ -207,6 +324,8 @@ export async function renderCurrentView() {
     await renderInsightsView();
   } else if (activeView === 'reports') {
     await renderReportsView();
+  } else if (activeView === 'settings') {
+    await renderPremiumStatus();
   }
 }
 
@@ -354,6 +473,7 @@ export async function renderReportsPage() {
 }
 // --- CSV EXPORT & IMPORT ---
 export async function exportToCSV() {
+  if (!isPremium()) { showUpgrade('CSV export is a Premium feature.'); return; }
   const transactions = await db.transactions.toArray();
   
   if (transactions.length === 0) {
@@ -386,6 +506,7 @@ export async function exportToCSV() {
 }
 
 export async function importFromCSV(file) {
+  if (!isPremium()) { showUpgrade('CSV import is a Premium feature.'); return; }
   const reader = new FileReader();
   
   reader.onload = async (e) => {
@@ -661,6 +782,11 @@ export function setupModalListeners(onTransactionAdded) {
         return;
       }
 
+      if (!editingTransactionId && !isPremium() && (await db.transactions.count()) >= FREE_TRANSACTION_LIMIT) {
+        closeTransactionModal();
+        showUpgrade(`You've reached the Regular limit of ${FREE_TRANSACTION_LIMIT} transactions. Your data is safe — Premium removes the limit.`);
+        return;
+      }
       // Save to Dexie IndexedDB (update when editing, otherwise add)
       if (editingTransactionId) {
         await db.transactions.update(editingTransactionId, transaction);

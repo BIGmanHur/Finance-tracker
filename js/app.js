@@ -1,6 +1,6 @@
 import '../src/styles.css';
 import { db, addTransaction } from './db.js';
-import { renderCurrentView, setupEventListeners, navigateToView, setupModalListeners, setupImportExportListeners } from './ui.js';
+import { renderCurrentView, setupEventListeners, navigateToView, setupModalListeners, setupImportExportListeners, setupPremiumListeners } from './ui.js';
 
 async function initApp() {
   console.log('🌱 Finance Tracker initializing...');
@@ -12,6 +12,7 @@ async function initApp() {
   });
 
   setupImportExportListeners();
+  setupPremiumListeners();
 
   try {
     // Seed sample data only on the very first run. Once the user clears
