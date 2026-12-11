@@ -874,8 +874,10 @@ export function setupModalListeners(onTransactionAdded) {
       if (dateInput) dateInput.value = new Date().toISOString().split('T')[0];
       closeTransactionModal();
 
-      // Refresh dashboard live
-      if (onTransactionAdded) {
+      // Show the ledger the transaction was saved to, so totals visibly move
+      if (transaction.context && transaction.context !== currentContext) {
+        await switchContext(transaction.context);
+      } else if (onTransactionAdded) {
         onTransactionAdded();
       }
     });
