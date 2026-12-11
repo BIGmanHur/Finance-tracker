@@ -1,6 +1,6 @@
 import '../src/styles.css';
 import { db, addTransaction } from './db.js';
-import { renderCurrentView, setupEventListeners, navigateToView, setupModalListeners, setupImportExportListeners, setupPremiumListeners, setupLanguageListener } from './ui.js';
+import { renderCurrentView, setupEventListeners, navigateToView, setupModalListeners, setupImportExportListeners, setupPremiumListeners, setupLanguageListener, setupInstallListener } from './ui.js';
 import { initLanguage } from './i18n.js';
 
 async function initApp() {
@@ -11,6 +11,7 @@ async function initApp() {
   // Setup UI Listeners & Modal
   setupEventListeners();
   setupLanguageListener();
+  setupInstallListener();
   setupModalListeners(() => {
     renderCurrentView(); // Re-renders the active view whenever a transaction is saved
   });

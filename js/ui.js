@@ -254,6 +254,31 @@ export function setupLanguageListener() {
   });
 }
 
+export function setupInstallListener() {
+  const card = document.getElementById('install-card');
+  const btn = document.getElementById('install-btn');
+  const help = document.getElementById('install-help');
+  if (!card || !btn) return;
+  const standalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+  if (standalone) { card.classList.add('hidden'); return; }
+  let deferred = null;
+  window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferred = e; });
+  window.addEventListener('appinstalled', () => {
+    btn.classList.add('hidden');
+    if (help) { help.textContent = t('install_done'); help.classList.remove('hidden'); }
+  });
+  btn.addEventListener('click', async () => {
+    if (deferred) {
+      deferred.prompt();
+      const choice = await deferred.userChoice.catch(() => null);
+      if (choice && choice.outcome === 'accepted') deferred = null;
+    } else if (help) {
+      help.textContent = t('install_help');
+      help.classList.remove('hidden');
+    }
+  });
+}
+
 const CURRENCY = '$';
 let currentContext = 'business';
 let activeView = 'dashboard';
