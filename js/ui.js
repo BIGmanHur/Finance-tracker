@@ -307,13 +307,14 @@ export function setupSampleBanner() {
   }
 }
 
-const CURRENCY = '$';
+const CURRENCIES = { USD:'$', KES:'KSh ', AED:'AED ', EUR:'€', GBP:'£', INR:'₹', NGN:'₦', ZAR:'R', PHP:'₱', IDR:'Rp ', BDT:'৳', PKR:'Rs ' };
+function getCurrencySymbol(){ return CURRENCIES[localStorage.getItem('financeTrackerCurrency')||'USD'] || '$'; }
 let currentContext = 'business';
 let activeView = 'dashboard';
 let editingTransactionId = null;
 
 export function formatMoney(amount) {
-  return `${CURRENCY}${Number(amount || 0).toLocaleString('en-US', {
+  return `${getCurrencySymbol()}${Number(amount || 0).toLocaleString('en-US', {
     minimumFractionDigits: 2,
     maximumFractionDigits: 2,
   })}`;
@@ -905,4 +906,11 @@ export function setupImportExportListeners() {
       }
     });
   }
+}
+
+export function setupCurrencyListener(onChange){
+  const sel=document.getElementById('currency-select');
+  if(!sel) return;
+  sel.value=localStorage.getItem('financeTrackerCurrency')||'USD';
+  sel.addEventListener('change',()=>{ localStorage.setItem('financeTrackerCurrency',sel.value); if(onChange) onChange(); });
 }
