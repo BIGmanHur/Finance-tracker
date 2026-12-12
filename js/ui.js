@@ -911,6 +911,13 @@ export function setupImportExportListeners() {
 export function setupCurrencyListener(onChange){
   const sel=document.getElementById('currency-select');
   if(!sel) return;
-  sel.value=localStorage.getItem('financeTrackerCurrency')||'USD';
-  sel.addEventListener('change',()=>{ localStorage.setItem('financeTrackerCurrency',sel.value); if(onChange) onChange(); });
+  sel.value=localStorage.getItem('financeTrackerCurrency')||'USD'; const txc=document.getElementById('tx-currency'); if(txc) txc.value=sel.value;
+  sel.addEventListener('change',()=>{ localStorage.setItem('financeTrackerCurrency',sel.value); const txc=document.getElementById('tx-currency'); if(txc) txc.value=sel.value; if(onChange) onChange(); });
+}
+
+export function setupTxCurrencyListener(onChange){
+  const txc=document.getElementById('tx-currency');
+  if(!txc) return;
+  txc.value=localStorage.getItem('financeTrackerCurrency')||'USD';
+  txc.addEventListener('change',()=>{ localStorage.setItem('financeTrackerCurrency',txc.value); const sel=document.getElementById('currency-select'); if(sel) sel.value=txc.value; if(onChange) onChange(); });
 }
