@@ -338,7 +338,9 @@
       <!-- Amount & Type -->
       <div class="grid grid-cols-2 gap-3">
         <div>
-          <label for="tx-amount" data-i18n="amount" class="block text-xs font-medium text-slate-400 mb-1">Amount ($)</label>
+          <label for="tx-amount" data-i18n="amount" class="block text-xs font-medium text-slate-400 mb-1">Amount</label> <select id="tx-currency" aria-label="Currency" class="bg-slate-800 border border-slate-700 rounded px-1 py-0.5 text-xs text-emerald-400 font-semibold focus:outline-none">
+            <option value="USD">$ USD</option><option value="KES">KSh</option><option value="AED">AED</option><option value="EUR">€ EUR</option><option value="GBP">£ GBP</option><option value="INR">₹ INR</option><option value="NGN">₦ NGN</option><option value="ZAR">R ZAR</option><option value="PHP">₱ PHP</option><option value="IDR">Rp IDR</option><option value="BDT">৳ BDT</option><option value="PKR">Rs PKR</option>
+          </select>
           <input type="number" id="tx-amount" name="tx-amount" step="0.01" min="0.01" required placeholder="0.00" 
             class="w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-100 focus:outline-none focus:border-emerald-500">
         </div>
