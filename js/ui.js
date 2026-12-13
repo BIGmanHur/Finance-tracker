@@ -98,7 +98,7 @@ export async function renderReportsView() {
               ${transactions.map(tx => `
                 <tr>
                   <td class="px-4 py-2 text-sm text-slate-300">${formatDate(tx.date)}</td>
-                  <td class="px-4 py-2 text-sm font-medium text-slate-100">${escapeHtml(tx.title)}</td>
+                  <td class="px-4 py-2 text-sm font-medium text-slate-100">${escapeHtml(titleLabel(tx.title))}</td>
                   <td class="px-4 py-2 text-sm text-slate-300">${escapeHtml(categoryLabel(tx.category))}</td>
                   <td class="px-4 py-2 text-sm">
                     <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full ${tx.type === 'income' ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800'}">
@@ -230,7 +230,7 @@ export function setupPremiumListeners() {
     const msg = document.getElementById('premium-message');
     const result = await activatePremium(input?.value);
     if (msg) msg.textContent = result.ok ? t('premium_activated', { date: formatDate(result.until) }) : result.message;
-    if (result.ok) { if (input) input.value = ''; await renderPremiumStatus(); await renderCurrentView(); }
+    if (result.ok) { if (input) input.value = ''; await renderPremiumStatus(); if(window.__renderProfile) window.__renderProfile(); await renderCurrentView(); }
   });
 }
 
@@ -513,7 +513,7 @@ export function renderTransactionsList(containerId, transactions) {
   container.innerHTML = transactions.map(item => `
     <div class="flex items-center justify-between gap-3 p-4 bg-slate-800/50 rounded-2xl border border-slate-800">
       <div class="min-w-0">
-        <p class="font-semibold text-sm text-slate-100 truncate">${escapeHtml(item.title)}</p>
+        <p class="font-semibold text-sm text-slate-100 truncate">${escapeHtml(titleLabel(item.title))}</p>
         <p class="text-xs text-slate-400">${escapeHtml(item.category ? categoryLabel(item.category) : t('general'))} • ${escapeHtml(item.date ? String(item.date).slice(0, 10) : t('today'))}</p>
       </div>
       <div class="flex items-center gap-2 shrink-0">
@@ -961,11 +961,11 @@ export function setupProfileListener(){
   if(!avatar||!form) return;
   const render=()=>{
     let p={}; try{p=JSON.parse(localStorage.getItem('financeTrackerProfile')||'{}')}catch(e){}
-    if(p.name){ avatar.textContent=p.name.trim().charAt(0).toUpperCase(); nameEl.textContent=p.name; nameEl.removeAttribute('data-i18n'); }
+    if(p.name){ const shown=transliterateName(p.name); avatar.textContent=shown.trim().charAt(0).toUpperCase(); nameEl.textContent=shown; nameEl.removeAttribute('data-i18n'); }
     bizEl.textContent=p.business||'';
     nameInput.value=p.name||''; bizInput.value=p.business||'';
   };
-  render();
+  render(); window.__renderProfile=render;
   document.getElementById('profile-edit-btn')?.addEventListener('click',()=>form.classList.toggle('hidden'));
   document.getElementById('profile-save-btn')?.addEventListener('click',()=>{
     const p={name:nameInput.value.trim(),business:bizInput.value.trim()};
@@ -973,3 +973,9 @@ export function setupProfileListener(){
     form.classList.add('hidden'); render();
   });
 }
+
+const KNOWN_TITLES={'Client Payment':'preset_client_payment','Client Project Payment':'preset_client_payment','Supermarket Groceries':'preset_groceries','Supermarket Grocery Shopping':'preset_groceries','Office Rent & Supplies':'preset_office_rent','Monthly Salary':'preset_salary','Electricity & Utilities':'preset_utilities','Freelance Services':'preset_freelance','Transport':'preset_transport','Phone & Internet':'preset_phone'};
+function titleLabel(title){ const k=KNOWN_TITLES[title]; return k ? t(k) : title; }
+
+const NAME_SCRIPTS={leon:{ar:'ليون',ur:'لیون',hi:'लियोन',bn:'লিয়ন',zh:'里昂'}};
+function transliterateName(name){ const m=NAME_SCRIPTS[name.trim().toLowerCase()]; return (m && m[getLanguage()]) || name; }
