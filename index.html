@@ -132,44 +132,6 @@ html.light .bg-gradient-to-br{color:inherit}
         </div>
       </div>
 
-      <div class="bg-slate-900 border border-slate-800 p-5 rounded-2xl flex items-center justify-between gap-3">
-          <div><h3 class="text-lg font-bold text-slate-100" data-i18n="theme">🎨 Theme</h3><p class="text-xs text-slate-400" data-i18n="theme_hint">Dark or light, your choice</p></div>
-          <button id="theme-btn" class="bg-gradient-to-r from-emerald-500 to-violet-600 text-white font-semibold px-4 py-2 rounded-lg text-sm" data-i18n="theme_toggle">Switch theme</button>
-        </div>
-        <!-- Install Card -->
-      <div id="install-card" class="bg-gradient-to-br from-emerald-500/15 via-slate-900 to-violet-500/15 border border-emerald-500/40 p-6 rounded-xl shadow-xl space-y-3">
-        <div>
-          <h3 class="text-lg font-bold text-slate-100" data-i18n="install_title">📲 Install Finance Tracker</h3>
-          <p class="text-sm text-slate-400" data-i18n="install_hint">Add it to your home screen like a real app — opens full-screen, works offline, no app store needed.</p>
-        </div>
-        <button id="share-btn" class="bg-violet-500 hover:bg-violet-600 text-white font-semibold px-4 py-2 rounded-lg text-sm transition-colors" data-i18n="share_btn">🔗 Share app</button>
-        <button id="install-btn" class="bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-semibold px-4 py-2 rounded-lg text-sm transition-colors" data-i18n="install_btn">Install app</button>
-        <p id="install-help" class="text-xs text-slate-400" data-i18n="install_help">On iPhone: tap Share, then 'Add to Home Screen'. On Android: tap the browser menu ⋮, then 'Add to Home screen'.</p>
-      </div>
-
-      <!-- Language Card -->
-      <div class="bg-slate-900 border border-slate-800 p-6 rounded-xl shadow-xl space-y-3">
-        <div>
-          <h3 class="text-lg font-bold text-slate-100" data-i18n="language">🌐 Language</h3>
-          <p class="text-sm text-slate-400" data-i18n="language_hint">Choose the language for the app interface. Your transactions stay exactly as you entered them.</p>
-        </div>
-        <select id="language-select" aria-label="Language" class="w-full sm:w-72 bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-100 focus:outline-none focus:border-emerald-500">
-          <option value="en">English</option>
-          <option value="es">Español</option>
-          <option value="fr">Français</option>
-          <option value="pt">Português</option>
-          <option value="ar">العربية</option>
-          <option value="sw">Kiswahili</option>
-          <option value="hi">हिन्दी</option>
-          <option value="id">Bahasa Indonesia</option>
-          <option value="bn">বাংলা</option>
-          <option value="ur">اردو</option>
-          <option value="fil">Filipino</option>
-        </select>
-      </div>
-
-
-
         <!-- Pocket Balance Cards -->
         <div class="grid grid-cols-2 gap-4">
           <button id="pocket-business" class="text-left bg-gradient-to-br from-emerald-500 to-teal-700 p-5 rounded-3xl shadow-lg">
@@ -228,6 +190,70 @@ html.light .bg-gradient-to-br{color:inherit}
           <div id="transactions-list" class="space-y-2"></div>
         </div>
 
+        <!-- App Controls -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div class="bg-slate-900 border border-slate-800 p-5 rounded-3xl flex items-center justify-between gap-3">
+          <div><h3 class="text-lg font-bold text-slate-100" data-i18n="theme">🎨 Theme</h3><p class="text-xs text-slate-400" data-i18n="theme_hint">Dark or light, your choice</p></div>
+          <button id="theme-btn" class="bg-gradient-to-r from-emerald-500 to-violet-600 text-white font-semibold px-4 py-2 rounded-lg text-sm" data-i18n="theme_toggle">Switch theme</button>
+        </div>
+      <!-- Language Card -->
+      <div class="bg-slate-900 border border-slate-800 p-5 rounded-3xl shadow-xl space-y-3">
+        <div>
+          <h3 class="text-lg font-bold text-slate-100" data-i18n="language">🌐 Language</h3>
+          <p class="text-sm text-slate-400" data-i18n="language_hint">Choose the language for the app interface. Your transactions stay exactly as you entered them.</p>
+        </div>
+        <select id="language-select" aria-label="Language" class="w-full sm:w-72 bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-100 focus:outline-none focus:border-emerald-500">
+          <option value="en">English</option>
+          <option value="es">Español</option>
+          <option value="fr">Français</option>
+          <option value="pt">Português</option>
+          <option value="ar">العربية</option>
+          <option value="sw">Kiswahili</option>
+          <option value="hi">हिन्दी</option>
+          <option value="id">Bahasa Indonesia</option>
+          <option value="bn">বাংলা</option>
+          <option value="ur">اردو</option>
+          <option value="fil">Filipino</option>
+        </select>
+      </div>
+
+
+
+      <!-- Currency Card -->
+      <div class="bg-slate-900 border border-slate-800 p-5 rounded-3xl shadow-xl space-y-3">
+        <div>
+          <h3 class="text-lg font-bold text-slate-100" data-i18n="currency">💱 Currency</h3>
+          <p class="text-sm text-slate-400" data-i18n="currency_hint">Choose the currency shown in the app. Amounts stay exactly as you entered them — no conversion.</p>
+        </div>
+        <select id="currency-select" aria-label="Currency" class="w-full sm:w-72 bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-100 focus:outline-none focus:border-emerald-500">
+          <option value="USD">USD — US Dollar ($)</option>
+          <option value="KES">KES — Kenyan Shilling (KSh)</option>
+          <option value="AED">AED — UAE Dirham</option>
+          <option value="EUR">EUR — Euro (€)</option>
+          <option value="GBP">GBP — British Pound (£)</option>
+          <option value="INR">INR — Indian Rupee (₹)</option>
+          <option value="NGN">NGN — Nigerian Naira (₦)</option>
+          <option value="ZAR">ZAR — South African Rand (R)</option>
+          <option value="PHP">PHP — Philippine Peso (₱)</option>
+          <option value="IDR">IDR — Indonesian Rupiah (Rp)</option>
+          <option value="BDT">BDT — Bangladeshi Taka (৳)</option>
+          <option value="PKR">PKR — Pakistani Rupee (Rs)</option>
+        </select>
+      </div>
+
+        </div>
+        <!-- Install Card -->
+      <div id="install-card" class="bg-gradient-to-br from-emerald-500/15 via-slate-900 to-violet-500/15 border border-emerald-500/40 p-5 rounded-3xl shadow-xl space-y-3">
+        <div>
+          <h3 class="text-lg font-bold text-slate-100" data-i18n="install_title">📲 Install Finance Tracker</h3>
+          <p class="text-sm text-slate-400" data-i18n="install_hint">Add it to your home screen like a real app — opens full-screen, works offline, no app store needed.</p>
+        </div>
+        <button id="share-btn" class="bg-violet-500 hover:bg-violet-600 text-white font-semibold px-4 py-2 rounded-lg text-sm transition-colors" data-i18n="share_btn">🔗 Share app</button>
+        <button id="install-btn" class="bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-semibold px-4 py-2 rounded-lg text-sm transition-colors" data-i18n="install_btn">Install app</button>
+        <p id="install-help" class="text-xs text-slate-400" data-i18n="install_help">On iPhone: tap Share, then 'Add to Home Screen'. On Android: tap the browser menu ⋮, then 'Add to Home screen'.</p>
+      </div>
+
+
       </section>
 
     <!-- TRANSACTIONS VIEW -->
@@ -265,28 +291,6 @@ html.light .bg-gradient-to-br{color:inherit}
       <p class="text-slate-400" data-i18n="settings_sub">App settings and currency configuration.</p>
 
 
-
-      <!-- Currency Card -->
-      <div class="bg-slate-900 border border-slate-800 p-6 rounded-xl shadow-xl space-y-3">
-        <div>
-          <h3 class="text-lg font-bold text-slate-100" data-i18n="currency">💱 Currency</h3>
-          <p class="text-sm text-slate-400" data-i18n="currency_hint">Choose the currency shown in the app. Amounts stay exactly as you entered them — no conversion.</p>
-        </div>
-        <select id="currency-select" aria-label="Currency" class="w-full sm:w-72 bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-100 focus:outline-none focus:border-emerald-500">
-          <option value="USD">USD — US Dollar ($)</option>
-          <option value="KES">KES — Kenyan Shilling (KSh)</option>
-          <option value="AED">AED — UAE Dirham</option>
-          <option value="EUR">EUR — Euro (€)</option>
-          <option value="GBP">GBP — British Pound (£)</option>
-          <option value="INR">INR — Indian Rupee (₹)</option>
-          <option value="NGN">NGN — Nigerian Naira (₦)</option>
-          <option value="ZAR">ZAR — South African Rand (R)</option>
-          <option value="PHP">PHP — Philippine Peso (₱)</option>
-          <option value="IDR">IDR — Indonesian Rupiah (Rp)</option>
-          <option value="BDT">BDT — Bangladeshi Taka (৳)</option>
-          <option value="PKR">PKR — Pakistani Rupee (Rs)</option>
-        </select>
-      </div>
 
       <!-- Premium Card -->
       <div class="bg-slate-900 border border-emerald-500/40 p-6 rounded-xl shadow-xl space-y-4">
