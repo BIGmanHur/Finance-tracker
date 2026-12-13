@@ -439,18 +439,19 @@ function renderCharts(transactions) {
     donutChartInstance = new Chart(donutEl, {
       type: 'doughnut',
       data: {
-        labels: donutLabels.length ? donutLabels.map(categoryLabel) : [t('no_expenses')],
+        labels: donutLabels.length ? donutLabels.map((c,i)=>{ const total=donutData.reduce((a,b)=>a+b,0)||1; return `${categoryLabel(c)} — ${formatMoney(donutData[i])} (${Math.round(donutData[i]/total*100)}%)`; }) : [t('no_expenses')],
         datasets: [{
           data: donutData.length ? donutData : [1],
           backgroundColor: ['#10b981', '#f43f5e', '#0ea5e9', '#8b5cf6', '#f59e0b', '#64748b'],
-          borderWidth: 0
+          borderWidth: 2, borderColor: '#0f172a', hoverOffset: 8
         }]
       },
       options: {
         responsive: true,
         maintainAspectRatio: false,
         plugins: {
-          legend: { position: 'bottom', labels: { color: '#94a3b8', font: { size: 11 } } }
+          legend: { position: 'bottom', labels: { color: '#cbd5e1', font: { size: 11 }, padding: 12, usePointStyle: true } },
+          tooltip: { callbacks: { label: (ctx)=>` ${ctx.label}` } }
         }
       }
     });
