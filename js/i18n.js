@@ -16,9 +16,11 @@ export const LANGUAGES = [
   { code: 'ur', label: 'اردو' },
   { code: 'fil', label: 'Filipino' },
   { code: 'zh', label: '中文' },
+  { code: 'ja', label: '日本語' },
+  { code: 'ru', label: 'Русский' },
 ];
 const STORAGE_KEY = 'financeTrackerLanguage';
-const LOCALES = { en: 'en-US', es: 'es-ES', fr: 'fr-FR', pt: 'pt-BR', ar: 'ar-EG', sw: 'sw-KE', hi: 'hi-IN', id: 'id-ID', bn: 'bn-BD', ur: 'ur-PK', fil: 'fil-PH', zh: 'zh-CN' };
+const LOCALES = { en: 'en-US', es: 'es-ES', fr: 'fr-FR', pt: 'pt-BR', ar: 'ar-EG', sw: 'sw-KE', hi: 'hi-IN', id: 'id-ID', bn: 'bn-BD', ur: 'ur-PK', fil: 'fil-PH', zh: 'zh-CN', ja: 'ja-JP', ru: 'ru-RU' };
 
 const STRINGS = {
   ...ASIA_STRINGS,

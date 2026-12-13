@@ -307,7 +307,7 @@ export function setupSampleBanner() {
   }
 }
 
-const CURRENCIES = { USD:'$', KES:'KSh ', AED:'AED ', EUR:'€', GBP:'£', INR:'₹', NGN:'₦', ZAR:'R', PHP:'₱', IDR:'Rp ', BDT:'৳', PKR:'Rs ', CNY:'¥' };
+const CURRENCIES = { USD:'$', KES:'KSh ', AED:'AED ', EUR:'€', GBP:'£', INR:'₹', NGN:'₦', ZAR:'R', PHP:'₱', IDR:'Rp ', BDT:'৳', PKR:'Rs ', CNY:'¥', JPY:'¥', RUB:'₽' };
 function getCurrencySymbol(){ return CURRENCIES[localStorage.getItem('financeTrackerCurrency')||'USD'] || '$'; }
 let currentContext = 'business';
 let activeView = 'dashboard';
@@ -977,5 +977,5 @@ export function setupProfileListener(){
 const KNOWN_TITLES={'Client Payment':'preset_client_payment','Client Project Payment':'preset_client_payment','Supermarket Groceries':'preset_groceries','Supermarket Grocery Shopping':'preset_groceries','Office Rent & Supplies':'preset_office_rent','Monthly Salary':'preset_salary','Electricity & Utilities':'preset_utilities','Freelance Services':'preset_freelance','Transport':'preset_transport','Phone & Internet':'preset_phone'};
 function titleLabel(title){ const k=KNOWN_TITLES[title]; return k ? t(k) : title; }
 
-const NAME_SCRIPTS={leon:{ar:'ليون',ur:'لیون',hi:'लियोन',bn:'লিয়ন',zh:'里昂'}};
+const NAME_SCRIPTS={leon:{ar:'ليون',ur:'لیون',hi:'लियोन',bn:'লিয়ন',zh:'里昂',ja:'レオン',ru:'Леон'}};
 function transliterateName(name){ const m=NAME_SCRIPTS[name.trim().toLowerCase()]; return (m && m[getLanguage()]) || name; }
