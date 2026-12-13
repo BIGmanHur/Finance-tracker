@@ -511,7 +511,7 @@ export function renderTransactionsList(containerId, transactions) {
   }
 
   container.innerHTML = transactions.map(item => `
-    <div class="flex items-center justify-between gap-3 p-3 bg-slate-800/50 rounded-xl border border-slate-800">
+    <div class="flex items-center justify-between gap-3 p-4 bg-slate-800/50 rounded-2xl border border-slate-800">
       <div class="min-w-0">
         <p class="font-semibold text-sm text-slate-100 truncate">${escapeHtml(item.title)}</p>
         <p class="text-xs text-slate-400">${escapeHtml(item.category ? categoryLabel(item.category) : t('general'))} • ${escapeHtml(item.date ? String(item.date).slice(0, 10) : t('today'))}</p>
