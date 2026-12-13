@@ -16,6 +16,7 @@ async function initApp() {
   setupTxCurrencyListener(() => renderCurrentView());
   setupShareListener();
   setupThemeListener();
+  window.__renderCurrentView = renderCurrentView;
   setupSampleBanner();
   setupModalListeners(() => {
     renderCurrentView(); // Re-renders the active view whenever a transaction is saved
