@@ -943,7 +943,7 @@ export function setupThemeListener(){
   const btn=document.getElementById('theme-btn');
   if(btn) btn.addEventListener('click',()=>{
     const light=document.documentElement.classList.toggle('light');
-    localStorage.setItem('financeTrackerTheme', light?'light':'dark');
+    localStorage.setItem('financeTrackerTheme', light?'light':'dark'); if(window.__renderCurrentView) window.__renderCurrentView();
   });
   const pb=document.getElementById('pocket-business');
   const pp=document.getElementById('pocket-personal');
