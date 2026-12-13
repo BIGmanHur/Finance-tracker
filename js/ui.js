@@ -307,7 +307,7 @@ export function setupSampleBanner() {
   }
 }
 
-const CURRENCIES = { USD:'$', KES:'KSh ', AED:'AED ', EUR:'€', GBP:'£', INR:'₹', NGN:'₦', ZAR:'R', PHP:'₱', IDR:'Rp ', BDT:'৳', PKR:'Rs ' };
+const CURRENCIES = { USD:'$', KES:'KSh ', AED:'AED ', EUR:'€', GBP:'£', INR:'₹', NGN:'₦', ZAR:'R', PHP:'₱', IDR:'Rp ', BDT:'৳', PKR:'Rs ', CNY:'¥' };
 function getCurrencySymbol(){ return CURRENCIES[localStorage.getItem('financeTrackerCurrency')||'USD'] || '$'; }
 let currentContext = 'business';
 let activeView = 'dashboard';
