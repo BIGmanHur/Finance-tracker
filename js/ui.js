@@ -922,3 +922,16 @@ export function setupTxCurrencyListener(onChange){
   txc.value=localStorage.getItem('financeTrackerCurrency')||'USD';
   txc.addEventListener('change',()=>{ localStorage.setItem('financeTrackerCurrency',txc.value); const sel=document.getElementById('currency-select'); if(sel) sel.value=txc.value; if(onChange) onChange(); });
 }
+
+
+export function setupShareListener(){
+  const btn=document.getElementById('share-btn');
+  if(!btn) return;
+  btn.addEventListener('click', async ()=>{
+    const data={ title:'Finance Tracker', text:t('share_text'), url:'https://finance-tracker-xi-rose.vercel.app/' };
+    try{
+      if(navigator.share){ await navigator.share(data); }
+      else{ await navigator.clipboard.writeText(data.text+' '+data.url); btn.textContent=t('share_copied'); setTimeout(()=>{btn.textContent=t('share_btn');},2000); }
+    }catch(e){ /* user cancelled */ }
+  });
+}
