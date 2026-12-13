@@ -450,7 +450,7 @@ function renderCharts(transactions) {
         responsive: true,
         maintainAspectRatio: false,
         plugins: {
-          legend: { position: 'bottom', labels: { color: '#cbd5e1', font: { size: 11 }, padding: 12, usePointStyle: true } },
+          legend: { position: 'bottom', labels: { color: document.documentElement.classList.contains('light') ? '#334155' : '#cbd5e1', font: { size: 11 }, padding: 12, usePointStyle: true } },
           tooltip: { callbacks: { label: (ctx)=>` ${ctx.label}` } }
         }
       }
