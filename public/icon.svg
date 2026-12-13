@@ -1,11 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
   <rect width="512" height="512" rx="96" fill="#0b1026"/>
-  <path d="M56 128a72 72 0 0 1 72-72h120v400H128a72 72 0 0 1-72-72z" fill="#059669"/>
-  <path d="M264 56h120a72 72 0 0 1 72 72v256a72 72 0 0 1-72 72H264z" fill="#7c3aed"/>
-  <g fill="#ffffff">
-    <rect x="118" y="216" width="68" height="28" rx="10" fill="none" stroke="#ffffff" stroke-width="14"/>
-    <rect x="92" y="240" width="120" height="86" rx="16"/>
-    <rect x="140" y="272" width="24" height="22" rx="5" fill="#059669"/>
-    <path d="M360 196l74 66h-22v64h-40v-40h-24v40h-40v-64h-22z"/>
-  </g>
+  <defs>
+    <clipPath id="top"><rect x="0" y="0" width="512" height="256"/></clipPath>
+    <clipPath id="bottom"><rect x="0" y="256" width="512" height="256"/></clipPath>
+  </defs>
+  <path clip-path="url(#top)" d="M356 150c-14-34-52-54-100-54-66 0-112 38-112 92 0 50 34 76 92 90l44 10c34 8 52 20 52 44" fill="none" stroke="#10b981" stroke-width="64" stroke-linecap="round"/>
+  <path clip-path="url(#bottom)" d="M356 150c-14-34-52-54-100-54-66 0-112 38-112 92 0 50 34 76 92 90l44 10c34 8 52 20 52 44 0 46-42 76-104 76-54 0-94-24-110-62" fill="none" stroke="#8b5cf6" stroke-width="64" stroke-linecap="round"/>
 </svg>
