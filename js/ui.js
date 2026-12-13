@@ -935,3 +935,18 @@ export function setupShareListener(){
     }catch(e){ /* user cancelled */ }
   });
 }
+
+
+export function setupThemeListener(){
+  const saved=localStorage.getItem('financeTrackerTheme');
+  if(saved==='light') document.documentElement.classList.add('light');
+  const btn=document.getElementById('theme-btn');
+  if(btn) btn.addEventListener('click',()=>{
+    const light=document.documentElement.classList.toggle('light');
+    localStorage.setItem('financeTrackerTheme', light?'light':'dark');
+  });
+  const pb=document.getElementById('pocket-business');
+  const pp=document.getElementById('pocket-personal');
+  if(pb) pb.addEventListener('click',()=>switchContext('business'));
+  if(pp) pp.addEventListener('click',()=>switchContext('personal'));
+}

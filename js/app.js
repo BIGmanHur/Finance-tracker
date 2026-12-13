@@ -1,6 +1,6 @@
 import '../src/styles.css';
 import { db, addTransaction } from './db.js';
-import { renderCurrentView, setupEventListeners, navigateToView, setupModalListeners, setupImportExportListeners, setupPremiumListeners, setupLanguageListener, setupInstallListener, setupSampleBanner, setupCurrencyListener, setupTxCurrencyListener, setupShareListener } from './ui.js';
+import { renderCurrentView, setupEventListeners, navigateToView, setupModalListeners, setupImportExportListeners, setupPremiumListeners, setupLanguageListener, setupInstallListener, setupSampleBanner, setupCurrencyListener, setupTxCurrencyListener, setupShareListener, setupThemeListener } from './ui.js';
 import { initLanguage } from './i18n.js';
 
 async function initApp() {
@@ -15,6 +15,7 @@ async function initApp() {
   setupCurrencyListener(() => renderCurrentView());
   setupTxCurrencyListener(() => renderCurrentView());
   setupShareListener();
+  setupThemeListener();
   setupSampleBanner();
   setupModalListeners(() => {
     renderCurrentView(); // Re-renders the active view whenever a transaction is saved
