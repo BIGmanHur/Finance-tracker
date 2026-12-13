@@ -950,3 +950,26 @@ export function setupThemeListener(){
   if(pb) pb.addEventListener('click',()=>switchContext('business'));
   if(pp) pp.addEventListener('click',()=>switchContext('personal'));
 }
+
+export function setupProfileListener(){
+  const avatar=document.getElementById('profile-avatar');
+  const nameEl=document.getElementById('profile-display-name');
+  const bizEl=document.getElementById('profile-display-business');
+  const form=document.getElementById('profile-form');
+  const nameInput=document.getElementById('profile-name');
+  const bizInput=document.getElementById('profile-business');
+  if(!avatar||!form) return;
+  const render=()=>{
+    let p={}; try{p=JSON.parse(localStorage.getItem('financeTrackerProfile')||'{}')}catch(e){}
+    if(p.name){ avatar.textContent=p.name.trim().charAt(0).toUpperCase(); nameEl.textContent=p.name; nameEl.removeAttribute('data-i18n'); }
+    bizEl.textContent=p.business||'';
+    nameInput.value=p.name||''; bizInput.value=p.business||'';
+  };
+  render();
+  document.getElementById('profile-edit-btn')?.addEventListener('click',()=>form.classList.toggle('hidden'));
+  document.getElementById('profile-save-btn')?.addEventListener('click',()=>{
+    const p={name:nameInput.value.trim(),business:bizInput.value.trim()};
+    localStorage.setItem('financeTrackerProfile',JSON.stringify(p));
+    form.classList.add('hidden'); render();
+  });
+}
