@@ -419,6 +419,31 @@ export async function renderDashboard() {
   const transactions = await getTransactionsByContext(currentContext);
   renderTransactionsList('transactions-list', transactions);
   renderCharts(transactions);
+  renderMoneyTips(transactions, summary);
+}
+
+function renderMoneyTips(transactions, summary){
+  const el=document.getElementById('money-tips-list'); if(!el) return;
+  const tips=[];
+  const expenses=transactions.filter(x=>x.type==='expense');
+  if(!transactions.length){ tips.push(t('tip_add_first')); }
+  else {
+    if(summary.net>0) tips.push(t('tip_net_positive',{amount:formatMoney(summary.net)}));
+    else if(summary.net<0) tips.push(t('tip_net_negative',{amount:formatMoney(Math.abs(summary.net))}));
+    if(summary.income>0 && summary.expenses>0){
+      const pct=Math.round(summary.expenses/summary.income*100);
+      tips.push(pct>=90 ? t('tip_spending_high',{pct}) : t('tip_spending_ok',{pct}));
+    }
+    if(expenses.length){
+      const byCat={}; expenses.forEach(x=>{const c=x.category||'Other'; byCat[c]=(byCat[c]||0)+Number(x.amount);});
+      const top=Object.entries(byCat).sort((a,b)=>b[1]-a[1])[0];
+      const pct=Math.round(top[1]/(summary.expenses||1)*100);
+      tips.push(t('tip_top_category',{cat:categoryLabel(top[0]),pct,amount:formatMoney(top[1])}));
+      const biggest=[...expenses].sort((a,b)=>Number(b.amount)-Number(a.amount))[0];
+      tips.push(t('tip_biggest',{title:titleLabel(biggest.title),amount:formatMoney(biggest.amount)}));
+    }
+  }
+  el.innerHTML=tips.map(x=>`<li>• ${x}</li>`).join('');
 }
 
 function renderCharts(transactions) {
