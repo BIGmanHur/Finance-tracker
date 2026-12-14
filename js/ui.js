@@ -665,7 +665,9 @@ export function setupEventListeners() {
 
     if (button.getAttribute('data-action') === 'delete') {
       if (confirm(t('delete_confirm'))) {
+        const doomed = await db.transactions.get(id);
         await db.transactions.delete(id);
+        try{ const { cloudDeleteTransaction } = await import('./auth.js'); await cloudDeleteTransaction(doomed); }catch(e){}
         await renderCurrentView();
       }
     } else if (button.getAttribute('data-action') === 'edit') {
@@ -892,8 +894,10 @@ export function setupModalListeners(onTransactionAdded) {
       // Save to Dexie IndexedDB (update when editing, otherwise add)
       if (editingTransactionId) {
         await db.transactions.update(editingTransactionId, transaction);
+        try{ const { cloudUpdateTransaction } = await import('./auth.js'); await cloudUpdateTransaction(transaction, editingTransactionId); }catch(e){}
       } else {
-        await addTransaction(transaction); try{ const { cloudSaveTransaction } = await import('./auth.js'); await cloudSaveTransaction(transaction); }catch(e){}
+        const localId = await addTransaction(transaction);
+        try{ const { cloudSaveTransaction } = await import('./auth.js'); await cloudSaveTransaction(transaction, localId); }catch(e){}
       }
 
       // Reset form & hide modal

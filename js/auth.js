@@ -8,33 +8,56 @@ export const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
 let currentUser = null;
 export function getUser(){ return currentUser; }
 
-async function syncDown(){
+const rowOf = (tx) => ({ user_id: currentUser.id, title: tx.title, amount: tx.amount, type: tx.type, category: tx.category || 'Other', context: tx.context, date: String(tx.date).slice(0,10) });
+async function syncNow(){
   if(!currentUser) return;
-  const { data, error } = await supabase.from('transactions').select('*').eq('user_id', currentUser.id);
-  if(error || !data || !data.length) return;
-  const localCount = await db.transactions.count();
+  const owner = localStorage.getItem('financeTrackerOwner');
   const sample = localStorage.getItem('financeTrackerSample') === '1';
-  if(localCount === 0 || sample){
+  if((owner && owner !== currentUser.id) || sample){
     await db.transactions.clear();
-    for(const tx of data){
-      await db.transactions.add({ title: tx.title, amount: Number(tx.amount), type: tx.type, category: tx.category, context: tx.context, date: tx.date });
-    }
     localStorage.removeItem('financeTrackerSample');
-    localStorage.setItem('financeTrackerSeeded','1');
+  }
+  localStorage.setItem('financeTrackerOwner', currentUser.id);
+  localStorage.setItem('financeTrackerSeeded','1');
+  // upload local rows that have no cloud id yet
+  let local = await db.transactions.toArray();
+  for(const tx of local.filter(x => !x.cloud_id)){
+    const { data, error } = await supabase.from('transactions').insert(rowOf(tx)).select('id').single();
+    if(!error && data) await db.transactions.update(tx.id, { cloud_id: data.id });
+  }
+  // pull cloud, merge by cloud_id, remove locally rows deleted on another device
+  const { data: cloud, error } = await supabase.from('transactions').select('*').eq('user_id', currentUser.id);
+  if(error || !cloud) return;
+  local = await db.transactions.toArray();
+  const cloudIds = new Set(cloud.map(x => x.id));
+  for(const tx of local){
+    if(tx.cloud_id && !cloudIds.has(tx.cloud_id)) await db.transactions.delete(tx.id);
+  }
+  const byCloud = new Map(local.filter(x=>x.cloud_id).map(x=>[x.cloud_id,x]));
+  for(const tx of cloud){
+    const fields = { title: tx.title, amount: Number(tx.amount), type: tx.type, category: tx.category, context: tx.context, date: tx.date, cloud_id: tx.id };
+    const existing = byCloud.get(tx.id);
+    if(existing) await db.transactions.update(existing.id, fields);
+    else await db.transactions.add(fields);
   }
 }
-async function syncUp(){
+export async function cloudSaveTransaction(tx, localId){
   if(!currentUser) return;
-  const local = await db.transactions.toArray();
-  if(!local.length) return;
-  const { data: existing } = await supabase.from('transactions').select('id').eq('user_id', currentUser.id).limit(1);
-  if(existing && existing.length) return; // cloud already has data, don't duplicate
-  const rows = local.map(tx => ({ user_id: currentUser.id, title: tx.title, amount: tx.amount, type: tx.type, category: tx.category || 'Other', context: tx.context, date: String(tx.date).slice(0,10) }));
-  await supabase.from('transactions').insert(rows);
+  const { data, error } = await supabase.from('transactions').insert(rowOf(tx)).select('id').single();
+  if(!error && data && localId) await db.transactions.update(localId, { cloud_id: data.id });
 }
-export async function cloudSaveTransaction(tx){
+export async function cloudUpdateTransaction(tx, localId){
   if(!currentUser) return;
-  await supabase.from('transactions').insert({ user_id: currentUser.id, title: tx.title, amount: tx.amount, type: tx.type, category: tx.category || 'Other', context: tx.context, date: String(tx.date).slice(0,10) });
+  const existing = localId ? await db.transactions.get(localId) : null;
+  if(existing?.cloud_id){
+    await supabase.from('transactions').update(rowOf(tx)).eq('id', existing.cloud_id).eq('user_id', currentUser.id);
+  } else {
+    await cloudSaveTransaction(tx, localId);
+  }
+}
+export async function cloudDeleteTransaction(localTx){
+  if(!currentUser || !localTx?.cloud_id) return;
+  await supabase.from('transactions').delete().eq('id', localTx.cloud_id).eq('user_id', currentUser.id);
 }
 
 export function setupAuthListener(onChange){
@@ -56,7 +79,7 @@ export function setupAuthListener(onChange){
   supabase.auth.getSession().then(async ({data}) => {
     currentUser = data.session?.user || null;
     render();
-    if(currentUser){ await syncDown(); if(window.__renderProfile) window.__renderProfile(); if(onChange) onChange(); }
+    if(currentUser){ await syncNow(); if(window.__renderProfile) window.__renderProfile(); if(onChange) onChange(); }
   });
   supabase.auth.onAuthStateChange(async (_event, session) => {
     if(_event === 'PASSWORD_RECOVERY'){
@@ -71,7 +94,7 @@ export function setupAuthListener(onChange){
       await supabase.from('profiles').upsert({ id: currentUser.id, name: pending.name || currentUser.user_metadata?.name || '', business: pending.business || currentUser.user_metadata?.business || '' });
       const { data: prof } = await supabase.from('profiles').select('*').eq('id', currentUser.id).single();
       if(prof) localStorage.setItem('financeTrackerProfile', JSON.stringify({ name: prof.name || '', business: prof.business || '' }));
-      await syncUp(); await syncDown(); if(window.__renderProfile) window.__renderProfile(); if(onChange) onChange();
+      await syncNow(); if(window.__renderProfile) window.__renderProfile(); if(onChange) onChange();
     }
   });
   document.getElementById('auth-toggle-btn')?.addEventListener('click', () => { form.classList.toggle('hidden'); });
@@ -95,7 +118,14 @@ export function setupAuthListener(onChange){
     const { error } = await supabase.auth.signInWithPassword({ email, password });
     if(error) status.textContent = error.message;
   });
-  logoutBtn?.addEventListener('click', async () => { await supabase.auth.signOut(); });
+  logoutBtn?.addEventListener('click', async () => {
+    await supabase.auth.signOut();
+    await db.transactions.clear();
+    localStorage.removeItem('financeTrackerProfile');
+    localStorage.removeItem('financeTrackerOwner');
+    localStorage.setItem('financeTrackerSeeded','1');
+    if(window.__renderProfile) window.__renderProfile(); if(onChange) onChange();
+  });
   document.getElementById('auth-forgot-btn')?.addEventListener('click', async () => {
     const email = document.getElementById('auth-email').value.trim();
     if(!email){ status.textContent = t('enter_email_first'); return; }
