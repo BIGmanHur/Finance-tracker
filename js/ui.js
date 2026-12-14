@@ -868,7 +868,7 @@ export function setupModalListeners(onTransactionAdded) {
       if (editingTransactionId) {
         await db.transactions.update(editingTransactionId, transaction);
       } else {
-        await addTransaction(transaction);
+        await addTransaction(transaction); try{ const { cloudSaveTransaction } = await import('./auth.js'); await cloudSaveTransaction(transaction); }catch(e){}
       }
 
       // Reset form & hide modal

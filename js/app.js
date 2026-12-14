@@ -2,6 +2,7 @@ import '../src/styles.css';
 import { db, addTransaction } from './db.js';
 import { renderCurrentView, setupEventListeners, navigateToView, setupModalListeners, setupImportExportListeners, setupPremiumListeners, setupLanguageListener, setupInstallListener, setupSampleBanner, setupCurrencyListener, setupTxCurrencyListener, setupShareListener, setupThemeListener, setupProfileListener } from './ui.js';
 import { initLanguage } from './i18n.js';
+import { setupAuthListener } from './auth.js';
 
 async function initApp() {
   console.log('🌱 Finance Tracker initializing...');
@@ -17,6 +18,7 @@ async function initApp() {
   setupShareListener();
   setupThemeListener();
   setupProfileListener();
+  setupAuthListener(() => renderCurrentView());
   window.__renderCurrentView = renderCurrentView;
   setupSampleBanner();
   setupModalListeners(() => {

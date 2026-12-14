@@ -130,6 +130,18 @@ html.light .bg-gradient-to-br{color:inherit}
           <input id="profile-business" type="text" maxlength="80" data-i18n-placeholder="profile_business" placeholder="Business name" class="w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-100 focus:outline-none focus:border-emerald-500">
           <button id="profile-save-btn" class="w-full bg-gradient-to-r from-emerald-500 to-violet-600 text-white font-bold px-4 py-3 rounded-2xl text-sm" data-i18n="save_profile">Save profile</button>
         </div>
+        <div class="border-t border-slate-800 pt-3 space-y-3">
+          <p id="auth-status" class="text-xs text-slate-400" data-i18n="account_hint">Create a free account to sync across phones. Optional — app works without it.</p>
+          <div id="auth-form" class="space-y-3">
+            <input id="auth-email" type="email" autocomplete="email" data-i18n-placeholder="email" placeholder="Email" class="w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-100 focus:outline-none focus:border-emerald-500">
+            <input id="auth-password" type="password" autocomplete="current-password" data-i18n-placeholder="password" placeholder="Password (6+ characters)" class="w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-100 focus:outline-none focus:border-emerald-500">
+            <div class="flex gap-2">
+              <button id="auth-signup-btn" class="flex-1 bg-gradient-to-r from-emerald-500 to-violet-600 text-white font-bold px-4 py-3 rounded-2xl text-sm" data-i18n="sign_up">Sign up</button>
+              <button id="auth-login-btn" class="flex-1 bg-slate-800 hover:bg-slate-700 text-slate-100 font-bold px-4 py-3 rounded-2xl text-sm" data-i18n="log_in">Log in</button>
+            </div>
+          </div>
+          <button id="auth-logout-btn" class="hidden w-full bg-slate-800 hover:bg-slate-700 text-slate-100 font-semibold px-4 py-2 rounded-lg text-sm" data-i18n="log_out">Log out</button>
+        </div>
       </div>
 
         <!-- Pocket Balance Cards -->
