@@ -465,8 +465,27 @@ function renderCharts(transactions) {
   const donutEl = document.getElementById('chart-donut');
   if (donutEl) {
     if (donutChartInstance) donutChartInstance.destroy();
+    const donutTotal = donutData.reduce((a,b)=>a+b,0);
+    const centerText = {
+      id: 'centerText',
+      afterDraw(chart){
+        const {ctx, chartArea} = chart;
+        const x = (chartArea.left + chartArea.right) / 2;
+        const y = (chartArea.top + chartArea.bottom) / 2;
+        ctx.save();
+        ctx.textAlign = 'center';
+        ctx.fillStyle = document.documentElement.classList.contains('light') ? '#0f172a' : '#f1f5f9';
+        ctx.font = 'bold 20px sans-serif';
+        ctx.fillText(formatMoney(donutTotal), x, y);
+        ctx.font = '11px sans-serif';
+        ctx.fillStyle = document.documentElement.classList.contains('light') ? '#64748b' : '#94a3b8';
+        ctx.fillText(t('total_expenses').replace(/^[^\p{L}]+/u,''), x, y + 18);
+        ctx.restore();
+      }
+    };
     donutChartInstance = new Chart(donutEl, {
       type: 'doughnut',
+      plugins: [centerText],
       data: {
         labels: donutLabels.length ? donutLabels.map((c,i)=>{ const total=donutData.reduce((a,b)=>a+b,0)||1; return `${categoryLabel(c)} — ${formatMoney(donutData[i])} (${Math.round(donutData[i]/total*100)}%)`; }) : [t('no_expenses')],
         datasets: [{
@@ -478,6 +497,7 @@ function renderCharts(transactions) {
       options: {
         responsive: true,
         maintainAspectRatio: false,
+        cutout: '62%',
         plugins: {
           legend: { position: 'bottom', labels: { color: document.documentElement.classList.contains('light') ? '#334155' : '#cbd5e1', font: { size: 11 }, padding: 12, usePointStyle: true } },
           tooltip: { callbacks: { label: (ctx)=>` ${ctx.label}` } }
