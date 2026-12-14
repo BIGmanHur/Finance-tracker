@@ -44,13 +44,18 @@ async function initApp() {
         context: 'business'
       });
 
+      const day = (offset) => { const d = new Date(); d.setDate(d.getDate() - offset); return d.toISOString().slice(0,10); };
+      await addTransaction({ title: 'Transport', amount: 45, type: 'expense', category: 'Transport', context: 'business', date: day(6) });
+      await addTransaction({ title: 'Phone & Internet', amount: 60, type: 'expense', category: 'Utilities', context: 'business', date: day(4) });
       await addTransaction({
         title: 'Office Rent & Supplies',
         amount: 823,
         type: 'expense',
         category: 'Rent',
-        context: 'business'
+        context: 'business',
+        date: day(2)
       });
+      await addTransaction({ title: 'Electricity & Utilities', amount: 120, type: 'expense', category: 'Utilities', context: 'business', date: day(0) });
 
       await addTransaction({
         title: 'Monthly Salary',
