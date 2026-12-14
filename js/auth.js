@@ -56,19 +56,33 @@ export function setupAuthListener(onChange){
   supabase.auth.getSession().then(async ({data}) => {
     currentUser = data.session?.user || null;
     render();
-    if(currentUser){ await syncDown(); if(onChange) onChange(); }
+    if(currentUser){ await syncDown(); if(window.__renderProfile) window.__renderProfile(); if(onChange) onChange(); }
   });
   supabase.auth.onAuthStateChange(async (_event, session) => {
     currentUser = session?.user || null;
     render();
-    if(currentUser){ await syncUp(); await syncDown(); if(onChange) onChange(); }
+    if(currentUser){
+      const pending = JSON.parse(localStorage.getItem('financeTrackerProfile') || '{}');
+      await supabase.from('profiles').upsert({ id: currentUser.id, name: pending.name || currentUser.user_metadata?.name || '', business: pending.business || currentUser.user_metadata?.business || '' });
+      const { data: prof } = await supabase.from('profiles').select('*').eq('id', currentUser.id).single();
+      if(prof) localStorage.setItem('financeTrackerProfile', JSON.stringify({ name: prof.name || '', business: prof.business || '' }));
+      await syncUp(); await syncDown(); if(window.__renderProfile) window.__renderProfile(); if(onChange) onChange();
+    }
   });
   const creds = () => ({ email: document.getElementById('auth-email').value.trim(), password: document.getElementById('auth-password').value });
   document.getElementById('auth-signup-btn')?.addEventListener('click', async () => {
     const { email, password } = creds();
     if(!email || password.length < 6){ status.textContent = t('auth_password_hint'); return; }
-    const { error } = await supabase.auth.signUp({ email, password });
-    status.textContent = error ? error.message : t('check_email');
+    const name = document.getElementById('auth-name').value.trim();
+    const business = document.getElementById('auth-business').value.trim();
+    const { data, error } = await supabase.auth.signUp({ email, password, options: { data: { name, business } } });
+    if(error){ status.textContent = error.message; return; }
+    localStorage.setItem('financeTrackerProfile', JSON.stringify({ name, business }));
+    if(data.user && data.session){
+      await supabase.from('profiles').upsert({ id: data.user.id, name, business });
+    }
+    status.textContent = data.session ? '✅ ' + email : t('check_email');
+    if(window.__renderProfile) window.__renderProfile(); if(onChange) onChange();
   });
   document.getElementById('auth-login-btn')?.addEventListener('click', async () => {
     const { email, password } = creds();
