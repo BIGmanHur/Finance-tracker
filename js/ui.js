@@ -416,6 +416,10 @@ export async function renderDashboard() {
   if (elExpenses) elExpenses.textContent = formatMoney(summary.expenses);
   if (elNet) elNet.textContent = formatMoney(summary.net);
 
+  const bizSummary = await getFinancialSummary('business');
+  const perSummary = await getFinancialSummary('personal');
+  const pb=document.getElementById('pocket-business-balance'); if(pb) pb.textContent=formatMoney(bizSummary.net);
+  const pp=document.getElementById('pocket-personal-balance'); if(pp) pp.textContent=formatMoney(perSummary.net);
   const transactions = await getTransactionsByContext(currentContext);
   renderTransactionsList('transactions-list', transactions);
   renderCharts(transactions);
@@ -991,6 +995,7 @@ export function setupProfileListener(){
   const render=()=>{
     let p={}; try{p=JSON.parse(localStorage.getItem('financeTrackerProfile')||'{}')}catch(e){}
     if(p.name){ const shown=transliterateName(p.name); avatar.textContent=shown.trim().charAt(0).toUpperCase(); nameEl.textContent=shown; nameEl.removeAttribute('data-i18n'); }
+    else { avatar.textContent='👤'; nameEl.setAttribute('data-i18n','my_profile'); nameEl.textContent=t('my_profile'); }
     bizEl.textContent=p.business||'';
     nameInput.value=p.name||''; bizInput.value=p.business||'';
   };

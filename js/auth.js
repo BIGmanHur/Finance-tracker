@@ -9,7 +9,9 @@ let currentUser = null;
 export function getUser(){ return currentUser; }
 
 const rowOf = (tx) => ({ user_id: currentUser.id, title: tx.title, amount: tx.amount, type: tx.type, category: tx.category || 'Other', context: tx.context, date: String(tx.date).slice(0,10) });
-async function syncNow(){
+let syncInFlight=null;
+async function syncNow(){ if(syncInFlight) return syncInFlight; syncInFlight=syncNowInner().finally(()=>{syncInFlight=null;}); return syncInFlight; }
+async function syncNowInner(){
   if(!currentUser) return;
   const owner = localStorage.getItem('financeTrackerOwner');
   const sample = localStorage.getItem('financeTrackerSample') === '1';
@@ -28,6 +30,9 @@ async function syncNow(){
   // pull cloud, merge by cloud_id, remove locally rows deleted on another device
   const { data: cloud, error } = await supabase.from('transactions').select('*').eq('user_id', currentUser.id);
   if(error || !cloud) return;
+  local = await db.transactions.toArray();
+  const seenCloud=new Set();
+  for(const tx of local){ if(tx.cloud_id){ if(seenCloud.has(tx.cloud_id)) await db.transactions.delete(tx.id); else seenCloud.add(tx.cloud_id); } }
   local = await db.transactions.toArray();
   const cloudIds = new Set(cloud.map(x => x.id));
   for(const tx of local){
