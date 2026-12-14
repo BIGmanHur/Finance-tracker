@@ -18,7 +18,7 @@ async function initApp() {
   setupShareListener();
   setupThemeListener();
   setupProfileListener();
-  setupAuthListener(() => renderCurrentView());
+  setupAuthListener(async () => { await renderCurrentView(); if(window.__renderProfile) window.__renderProfile(); });
   window.__renderCurrentView = renderCurrentView;
   setupSampleBanner();
   setupModalListeners(() => {
