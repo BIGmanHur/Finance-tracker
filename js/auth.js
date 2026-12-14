@@ -24,8 +24,9 @@ async function syncNowInner(){
   // upload local rows that have no cloud id yet
   let local = await db.transactions.toArray();
   for(const tx of local.filter(x => !x.cloud_id)){
-    const { data, error } = await supabase.from('transactions').insert(rowOf(tx)).select('id').single();
-    if(!error && data) await db.transactions.update(tx.id, { cloud_id: data.id });
+    const cid = crypto.randomUUID();
+    await db.transactions.update(tx.id, { cloud_id: cid });
+    await supabase.from('transactions').upsert({ id: cid, ...rowOf(tx) }, { onConflict: 'id', ignoreDuplicates: true });
   }
   // pull cloud, merge by cloud_id, remove locally rows deleted on another device
   const { data: cloud, error } = await supabase.from('transactions').select('*').eq('user_id', currentUser.id);
@@ -48,8 +49,10 @@ async function syncNowInner(){
 }
 export async function cloudSaveTransaction(tx, localId){
   if(!currentUser) return;
-  const { data, error } = await supabase.from('transactions').insert(rowOf(tx)).select('id').single();
-  if(!error && data && localId) await db.transactions.update(localId, { cloud_id: data.id });
+  const existing = localId ? await db.transactions.get(localId) : null;
+  const cid = existing?.cloud_id || crypto.randomUUID();
+  if(localId && !existing?.cloud_id) await db.transactions.update(localId, { cloud_id: cid });
+  await supabase.from('transactions').upsert({ id: cid, ...rowOf(tx) }, { onConflict: 'id', ignoreDuplicates: true });
 }
 export async function cloudUpdateTransaction(tx, localId){
   if(!currentUser) return;
