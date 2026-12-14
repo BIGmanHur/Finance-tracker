@@ -132,7 +132,8 @@ html.light .bg-gradient-to-br{color:inherit}
         </div>
         <div class="border-t border-slate-800 pt-3 space-y-3">
           <p id="auth-status" class="text-xs text-slate-400" data-i18n="account_hint">Create a free account to sync across phones. Optional — app works without it.</p>
-          <div id="auth-form" class="space-y-3">
+          <button id="auth-toggle-btn" class="w-full bg-gradient-to-r from-emerald-500 to-violet-600 text-white font-bold px-4 py-3 rounded-2xl text-sm" data-i18n="sign_up">Sign up</button>
+          <div id="auth-form" class="hidden space-y-3">
             <input id="auth-name" type="text" maxlength="60" data-i18n-placeholder="profile_name" placeholder="Your name" class="w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-100 focus:outline-none focus:border-emerald-500">
             <input id="auth-business" type="text" maxlength="80" data-i18n-placeholder="profile_business" placeholder="Business name" class="w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-100 focus:outline-none focus:border-emerald-500">
             <input id="auth-email" type="email" autocomplete="email" data-i18n-placeholder="email" placeholder="Email" class="w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-100 focus:outline-none focus:border-emerald-500">

@@ -45,11 +45,11 @@ export function setupAuthListener(onChange){
   const render = () => {
     if(currentUser){
       status.textContent = '✅ ' + currentUser.email;
-      form.classList.add('hidden');
+      form.classList.add('hidden'); document.getElementById('auth-toggle-btn')?.classList.add('hidden');
       logoutBtn.classList.remove('hidden');
     } else {
       status.textContent = t('account_hint');
-      form.classList.remove('hidden');
+      document.getElementById('auth-toggle-btn')?.classList.remove('hidden');
       logoutBtn.classList.add('hidden');
     }
   };
@@ -69,6 +69,7 @@ export function setupAuthListener(onChange){
       await syncUp(); await syncDown(); if(window.__renderProfile) window.__renderProfile(); if(onChange) onChange();
     }
   });
+  document.getElementById('auth-toggle-btn')?.addEventListener('click', () => { form.classList.toggle('hidden'); });
   const creds = () => ({ email: document.getElementById('auth-email').value.trim(), password: document.getElementById('auth-password').value });
   document.getElementById('auth-signup-btn')?.addEventListener('click', async () => {
     const { email, password } = creds();
