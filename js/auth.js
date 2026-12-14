@@ -46,11 +46,11 @@ export function setupAuthListener(onChange){
     if(currentUser){
       status.textContent = '✅ ' + currentUser.email;
       form.classList.add('hidden'); document.getElementById('auth-toggle-btn')?.classList.add('hidden');
-      logoutBtn.classList.remove('hidden');
+      logoutBtn.classList.remove('hidden'); document.getElementById('auth-forgot-btn')?.classList.add('hidden');
     } else {
       status.textContent = t('account_hint');
       document.getElementById('auth-toggle-btn')?.classList.remove('hidden');
-      logoutBtn.classList.add('hidden');
+      logoutBtn.classList.add('hidden'); document.getElementById('auth-forgot-btn')?.classList.remove('hidden');
     }
   };
   supabase.auth.getSession().then(async ({data}) => {
@@ -59,6 +59,11 @@ export function setupAuthListener(onChange){
     if(currentUser){ await syncDown(); if(window.__renderProfile) window.__renderProfile(); if(onChange) onChange(); }
   });
   supabase.auth.onAuthStateChange(async (_event, session) => {
+    if(_event === 'PASSWORD_RECOVERY'){
+      form.classList.remove('hidden');
+      document.getElementById('auth-update-password-btn')?.classList.remove('hidden');
+      status.textContent = t('enter_new_password');
+    }
     currentUser = session?.user || null;
     render();
     if(currentUser){
@@ -91,5 +96,18 @@ export function setupAuthListener(onChange){
     if(error) status.textContent = error.message;
   });
   logoutBtn?.addEventListener('click', async () => { await supabase.auth.signOut(); });
+  document.getElementById('auth-forgot-btn')?.addEventListener('click', async () => {
+    const email = document.getElementById('auth-email').value.trim();
+    if(!email){ status.textContent = t('enter_email_first'); return; }
+    const { error } = await supabase.auth.resetPasswordForEmail(email, { redirectTo: window.location.origin + window.location.pathname });
+    status.textContent = error ? error.message : t('reset_email_sent');
+  });
+  document.getElementById('auth-update-password-btn')?.addEventListener('click', async () => {
+    const password = document.getElementById('auth-password').value;
+    if(password.length < 6){ status.textContent = t('auth_password_hint'); return; }
+    const { error } = await supabase.auth.updateUser({ password });
+    status.textContent = error ? error.message : t('password_updated');
+    if(!error) document.getElementById('auth-update-password-btn').classList.add('hidden');
+  });
   render();
 }
