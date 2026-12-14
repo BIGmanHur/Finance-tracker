@@ -133,6 +133,8 @@ html.light .bg-gradient-to-br{color:inherit}
         <div class="border-t border-slate-800 pt-3 space-y-3">
           <p id="auth-status" class="text-xs text-slate-400" data-i18n="account_hint">Create a free account to sync across phones. Optional — app works without it.</p>
           <div id="auth-form" class="space-y-3">
+            <input id="auth-name" type="text" maxlength="60" data-i18n-placeholder="profile_name" placeholder="Your name" class="w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-100 focus:outline-none focus:border-emerald-500">
+            <input id="auth-business" type="text" maxlength="80" data-i18n-placeholder="profile_business" placeholder="Business name" class="w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-100 focus:outline-none focus:border-emerald-500">
             <input id="auth-email" type="email" autocomplete="email" data-i18n-placeholder="email" placeholder="Email" class="w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-100 focus:outline-none focus:border-emerald-500">
             <input id="auth-password" type="password" autocomplete="current-password" data-i18n-placeholder="password" placeholder="Password (6+ characters)" class="w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-100 focus:outline-none focus:border-emerald-500">
             <div class="flex gap-2">
