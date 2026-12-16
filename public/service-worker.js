@@ -1,4 +1,4 @@
-const CACHE_NAME = 'finance-tracker-v3';
+const CACHE_NAME = 'pesapockets-v4';
 const ASSETS = ['/manifest.json', '/icon.png'];
 
 self.addEventListener('install', (event) => {
