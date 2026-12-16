@@ -997,12 +997,12 @@ export function setupShareListener(){
 
 
 export function setupThemeListener(){
-  const saved=localStorage.getItem('financeTrackerTheme');
+  const saved=localStorage.getItem('pesaPocketsTheme');
   if(saved!=='dark') document.documentElement.classList.add('light');
   const btn=document.getElementById('theme-btn');
   if(btn) btn.addEventListener('click',()=>{
     const light=document.documentElement.classList.toggle('light');
-    localStorage.setItem('financeTrackerTheme', light?'light':'dark'); if(window.__renderCurrentView) window.__renderCurrentView();
+    localStorage.setItem('pesaPocketsTheme', light?'light':'dark'); if(window.__renderCurrentView) window.__renderCurrentView();
   });
   const pb=document.getElementById('pocket-business');
   const pp=document.getElementById('pocket-personal');
