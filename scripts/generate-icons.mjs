@@ -41,11 +41,10 @@ function png(size, pixel) {
 const NAVY = [11, 16, 38], EMERALD = [16, 185, 129], VIOLET = [139, 92, 246];
 function distSeg(u,v,ax,ay,bx,by){ const dx=bx-ax, dy=by-ay; const t=Math.max(0,Math.min(1,((u-ax)*dx+(v-ay)*dy)/(dx*dx+dy*dy||1))); const px=ax+t*dx, py=ay+t*dy; return Math.hypot(u-px,v-py); }
 function pixel(u, v) {
-  // S curve as polyline, top half emerald, bottom half violet
-  const pts=[[0.68,0.30],[0.60,0.22],[0.48,0.19],[0.36,0.22],[0.29,0.32],[0.32,0.43],[0.42,0.50],[0.58,0.55],[0.66,0.63],[0.63,0.74],[0.52,0.80],[0.38,0.79],[0.28,0.72]];
-  let d=1e9;
-  for(let i=0;i<pts.length-1;i++) d=Math.min(d, distSeg(u,v,pts[i][0],pts[i][1],pts[i+1][0],pts[i+1][1]));
-  if(d<0.062) return v<0.5?EMERALD:VIOLET;
+  // PesaPockets: two pockets, emerald left/bottom, violet right/top
+  const inR=(x1,y1,x2,y2)=>u>=x1&&u<=x2&&v>=y1&&v<=y2;
+  if(inR(0.46,0.22,0.82,0.68)) return VIOLET;
+  if(inR(0.18,0.34,0.56,0.82)) return EMERALD;
   return NAVY;
 }
 export function generateIcons(out = 'dist') {
