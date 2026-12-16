@@ -261,8 +261,8 @@ export function setupInstallListener() {
   if (!card || !btn) return;
   const standalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
   if (standalone) { card.classList.add('hidden'); return; }
-  let deferred = null;
-  window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferred = e; });
+  let deferred = window.__installPrompt || null;
+  window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferred = e; window.__installPrompt = e; });
   window.addEventListener('appinstalled', () => {
     btn.classList.add('hidden');
     if (help) { help.textContent = t('install_done'); help.classList.remove('hidden'); }
@@ -275,6 +275,12 @@ export function setupInstallListener() {
     } else if (help) {
       help.textContent = t('install_help');
       help.classList.remove('hidden');
+      help.style.outline = '2px solid #10b981';
+      help.style.borderRadius = '8px';
+      help.style.padding = '8px';
+      help.scrollIntoView({behavior:'smooth', block:'center'});
+      btn.textContent = '👇 ' + t('install_btn');
+      setTimeout(()=>{ btn.textContent = t('install_btn'); }, 2500);
     }
   });
 }
