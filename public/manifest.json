@@ -1,6 +1,6 @@
 {
-  "name": "Finance Tracker",
-  "short_name": "Finance Tracker",
+  "name": "PesaPockets",
+  "short_name": "PesaPockets",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#0b1026",
