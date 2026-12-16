@@ -998,7 +998,7 @@ export function setupShareListener(){
 
 export function setupThemeListener(){
   const saved=localStorage.getItem('financeTrackerTheme');
-  if(saved==='light') document.documentElement.classList.add('light');
+  if(saved!=='dark') document.documentElement.classList.add('light');
   const btn=document.getElementById('theme-btn');
   if(btn) btn.addEventListener('click',()=>{
     const light=document.documentElement.classList.toggle('light');
