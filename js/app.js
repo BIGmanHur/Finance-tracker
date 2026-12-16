@@ -5,7 +5,7 @@ import { initLanguage } from './i18n.js';
 import { setupAuthListener } from './auth.js';
 
 async function initApp() {
-  console.log('🌱 Finance Tracker initializing...');
+  console.log('🌱 PesaPockets initializing...');
 
   initLanguage();
 
