@@ -1,6 +1,6 @@
 {
-  "name": "PesaPockets",
-  "short_name": "PesaPockets",
+  "name": "DuoPocket",
+  "short_name": "DuoPocket",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#ffffff",
