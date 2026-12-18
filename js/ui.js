@@ -987,7 +987,7 @@ export function setupShareListener(){
   const btn=document.getElementById('share-btn');
   if(!btn) return;
   btn.addEventListener('click', async ()=>{
-    const data={ title:'PesaPockets', text:t('share_text'), url:'https://finance-tracker-xi-rose.vercel.app/' };
+    const data={ title:'DuoPocket', text:t('share_text'), url:'https://finance-tracker-xi-rose.vercel.app/' };
     try{
       if(navigator.share){ await navigator.share(data); }
       else{ await navigator.clipboard.writeText(data.text+' '+data.url); btn.textContent=t('share_copied'); setTimeout(()=>{btn.textContent=t('share_btn');},2000); }

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'pesapockets-v4';
+const CACHE_NAME = 'duopocket-v5';
 const ASSETS = ['/manifest.json', '/icon.png'];
 
 self.addEventListener('install', (event) => {

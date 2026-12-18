@@ -41,7 +41,7 @@ function png(size, pixel) {
 const NAVY = [11, 16, 38], EMERALD = [16, 185, 129], VIOLET = [139, 92, 246];
 function distSeg(u,v,ax,ay,bx,by){ const dx=bx-ax, dy=by-ay; const t=Math.max(0,Math.min(1,((u-ax)*dx+(v-ay)*dy)/(dx*dx+dy*dy||1))); const px=ax+t*dx, py=ay+t*dy; return Math.hypot(u-px,v-py); }
 function pixel(u, v) {
-  // PesaPockets: two pockets, emerald left/bottom, violet right/top
+  // DuoPocket: two pockets, emerald left/bottom, violet right/top
   const inR=(x1,y1,x2,y2)=>u>=x1&&u<=x2&&v>=y1&&v<=y2;
   if(inR(0.46,0.22,0.82,0.68)) return VIOLET;
   if(inR(0.18,0.34,0.56,0.82)) return EMERALD;
