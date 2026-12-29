@@ -1,5 +1,5 @@
-const CACHE_NAME = 'duopocket-v5';
-const ASSETS = ['/manifest.json', '/icon.png'];
+const CACHE_NAME = 'duopocket-v6';
+const ASSETS = ['/manifest.json', '/icon-512.png?v=duopocket3', '/logo-full.svg?v=duopocket3'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
